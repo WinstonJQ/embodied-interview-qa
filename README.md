@@ -15,7 +15,7 @@
 
 题目默认折叠，点击后展开答案，电脑和手机都可以阅读。
 
-**News（最近更新）：**第三卷补充了 [System 0／1／2 的定义与协作方式](docs/interviews/03_vla_il.html#q43)；第九卷新增了[具身智能领域常见 Benchmark](docs/interviews/09_benchmarks.html)，介绍各基准的任务、特点和评测方法。
+**News（最近更新）**：第三卷补充了 [System 0／1／2 的定义与协作方式](docs/interviews/03_vla_il.html#q43)；第九卷新增了[具身智能领域常见 Benchmark](docs/interviews/09_benchmarks.html)，介绍各基准的任务、特点和评测方法。
 
 下方截图为历史界面示例，题目与统计以在线题库为准。
 
