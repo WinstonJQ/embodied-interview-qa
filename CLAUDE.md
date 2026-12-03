@@ -1,4 +1,4 @@
-# CLAUDE.md · 具身智能面试题库项目说明
+# CLAUDE.md · 具身智能高频面试题库项目说明
 
 > 当 Claude Code 在本仓库（`embodied-interview-qa`）目录启动时自动加载此文件。
 > 用户输入"做卷 X / 做 XXX 卷 / 继续下一卷"时，按本文件的工作流执行。
