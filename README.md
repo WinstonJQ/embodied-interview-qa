@@ -111,15 +111,7 @@
 
 借鉴 [ARIS](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep) 的自动化研究思路，让不同模型家族分工起草、交叉审稿，结合代码与排版检查，反复修订后发布。
 
-```mermaid
-flowchart TD
-    A["公开面经与一手资料"] --> B["选题与起草"]
-    B --> C["跨模型独立审稿"]
-    C -->|修改意见| B
-    C -->|通过| D["代码与排版检查"]
-    D -->|需修订| B
-    D -->|通过| E["生成网页并发布"]
-```
+![多模型协作构建流程：资料选题、内容起草、技术与语言并行审稿、程序检查和网页发布；审稿或检查需修订时返回起草模型](images/construction-workflow.png)
 
 ---
 
