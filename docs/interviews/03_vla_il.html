@@ -7,8 +7,8 @@
 
 <meta name="generator" content="ARIS render-html (academic, v1)">
 <meta name="aris:source-path" content="docs/interviews/03_vla_il.md">
-<meta name="aris:source-sha256" content="fb8600672c4248c61331a382e843cb37c5effd6afc468c5f2c33e300be8d7a94">
-<meta name="aris:generated-at" content="2026-10-19 01:18 UTC">
+<meta name="aris:source-sha256" content="b9b39d9d8a202bc51f0ae758760936f14a77980f815a18beeea44e2dd4c34bf9">
+<meta name="aris:generated-at" content="2026-12-03 06:44 UTC">
 
 <!-- MathJax 3 -->
 <script>
@@ -403,6 +403,8 @@ footer.aris-footer a { color: var(--ink-muted); border-bottom: 1px dotted var(--
 </li>
 <li><a href="#a-项目拷打--工程实现16-题">§A 项目拷打 / 工程实现（16 题）</a>
 </li>
+<li><a href="#b-分层协作专题补充3-题">§B 分层协作专题补充（3 题）</a>
+</li>
 <li><a href="#h-手撕代码9-题">§H 手撕代码（9 题）</a>
 </li>
 </ol>
@@ -414,9 +416,10 @@ footer.aris-footer a { color: var(--ink-muted); border-bottom: 1px dotted var(--
 
 
 <h1 id="卷三--vla--模仿学习--高频面试题">卷三 · VLA / 模仿学习 · 高频面试题</h1>
-<blockquote><p>中文具身智能秋招高频面试题库 · <strong>第三卷</strong> 题源：牛客 / 知乎 / 小红书（教授级 AMA）/ CSDN / GitHub 公开面经 <strong>题目统计</strong>：普通问答 68 · 手撕 9 · N 备选 0 · 合计 <strong>77</strong> 个条目。</p></blockquote>
-<p><strong>难度分布（全卷，含手撕与 N 备选）</strong>：L1 <strong>24</strong> · L2 <strong>43</strong> · L3 <strong>10</strong></p>
+<blockquote><p>中文具身智能秋招高频面试题库 · <strong>第三卷</strong> 题源：牛客 / 知乎 / 小红书（教授级 AMA）/ CSDN / GitHub 公开面经 <strong>题目统计</strong>：普通问答 68 · 专题补充 3 · 手撕 9 · N 备选 0 · 合计 <strong>80</strong> 个条目。</p></blockquote>
+<p><strong>难度分布（全卷，含手撕与 N 备选）</strong>：L1 <strong>24</strong> · L2 <strong>46</strong> · L3 <strong>10</strong></p>
 <blockquote><p>2026-10 维护说明：新增题标“低频实录”，保留具体岗位与来源；旧 🔥 数字沿用历史版本，未重核全部原帖，不代表本季度频次。</p></blockquote>
+<p><strong>2026-12 专题补充</strong>：修订 Q43 的 System 0／1／2 定义与边界，新增 Q69 至 Q71；3 道新题为非面经学习题，不计频次。仿真基准与评测协议见<a href="10_evaluation.html">卷十 · 具身评测与实验设计</a>。</p>
 <p><strong>使用方式</strong>：题目默认折叠，点开看答案。建议先按 <strong>L1 → L2 → L3</strong> 顺序刷；同级内按频次从高到低。手机端原生支持。</p>
 <hr />
 <h2 id="1-模仿学习理论基础8-题">§1 模仿学习理论基础（8 题）</h2>
@@ -763,15 +766,13 @@ footer.aris-footer a { color: var(--ink-muted); border-bottom: 1px dotted var(--
 <hr />
 <h2 id="8-双系统--系统观--前沿判断10-题">§8 双系统 / 系统观 / 前沿判断（10 题）</h2>
 <blockquote><p>L2/L3 开放讨论题；二面 / 终面常考。N1/N2/N4 来自顶级 lab 教授小红书 AMA，破例入选。</p></blockquote>
-<details class="qa">
-<summary><span class="lv lv-l3">L3</span> <span class="freq">🔥×6</span> <b>Q43</b> · 双系统（System 1 / System 2）VLA 是什么思路？解决了什么问题？快慢系统怎么协同？</summary>
-<p><strong>答</strong>：源自 Kahneman 双系统理论：S1 直觉快、S2 推理慢。</p>
-<p><strong>VLA 映射</strong>：</p>
-<ul><li><strong>System 1</strong>：小模型（&lt; 1B），<strong>50-100 Hz</strong>，执行 atomic skills。</li><li><strong>System 2</strong>：大 VLM（3-10B），<strong>1-5 Hz</strong>，做高层任务分解 / 推理 / 重规划。</li></ul>
-<p><strong>协同</strong>：① S2 → S1 输出语义子目标（"抓杯子"）或 latent goal；② S1 检测异常 / 完成 → trigger S2 重规划；③ S2 在 S1 执行间隙异步推理，streaming 喂给 S1。</p>
-<p><strong>代表</strong>：Figure Helix、GR00T-N1、FiS、Hume。</p>
-<p><strong>解决</strong>：单端到端 VLA 无法同时满足"long-horizon planning + high-freq control"——双系统兼顾推理深度 + 控制频率。</p>
-<p><strong>易错</strong>：双系统是<strong>分工 + 异步</strong>，不是集成学习；S1 / S2 是完全不同的模型，频率差 10-50×。</p>
+<details class="qa" id="q43">
+<summary><span class="lv lv-l2">L2</span> <span class="freq" title="旧版记录 6 次，尚未逐份核对原始面经">历史频次·待核</span> <b>Q43</b> · System 0／1／2 分别是什么？动作策略与底层控制的边界在哪里？</summary>
+<p><strong>答</strong>：这是一种按职责理解机器人系统的分层方式，具体边界以各方案为准。</p>
+<table><thead><tr><th>层级</th><th>定义</th><th>典型输入 → 输出</th></tr></thead><tbody><tr><td>System 2，任务推理层</td><td>理解场景和指令，确定任务目标与步骤</td><td>指令、场景 → 子目标或语义条件</td></tr><tr><td>System 1，动作策略层</td><td>结合当前观测，把任务条件变成动作</td><td>观测、任务条件 → 动作块或关节目标</td></tr><tr><td>System 0，底层控制层</td><td>跟踪动作目标，处理身体协调与稳定性</td><td>目标、本体反馈 → 关节或执行器指令</td></tr></tbody></table>
+<p>可以记为：<strong>S2 定目标，S1 选动作，S0 管执行</strong>。例如 Helix 02 的 S1 给出全身关节目标，S0 用高频反馈跟踪；S0 是学习控制器，并非 PID 的别名。</p>
+<p><strong>易错</strong>：分层不是统一的行业接口标准，也不按参数量或固定频率定义；VLA 在不同架构中可能覆盖不止一层。</p>
+<p><strong>核验</strong>：<a href="https://www.figure.ai/news/helix-02">Helix 02 官方架构</a>、<a href="https://arxiv.org/abs/2503.14734">GR00T N1 原论文</a>。原有题修订；旧频次未核，未增加面经次数。</p>
 </details>
 <details class="qa">
 <summary><span class="lv lv-l2">L2</span> <span class="freq">🔥×4</span> <b>Q44</b> · 谈一下 VLA 在自动驾驶里的两种范式（模仿学习派 vs 模拟器 RL 派）的优劣？</summary>
@@ -949,6 +950,27 @@ footer.aris-footer a { color: var(--ink-muted); border-bottom: 1px dotted var(--
 <summary><span class="lv lv-l2">L2</span> <span class="freq">补充</span> <b>Q68</b> · LoRA / PEFT 微调 VLA 时冻结哪里？怎么验证没有灾难性遗忘？</summary>
 <p><strong>答</strong>：常见做法是冻结大部分视觉 backbone 和语言 backbone，只在 LLM attention / MLP 的低秩矩阵、action head 或 projector 上训练；数据很少时冻结更多，数据充足且 embodiment 差异大时可以开放 action head、adapter 或后几层。验证不能只看新任务成功率，还要保留一组旧任务、基础语言理解和原始机器人任务作为 replay eval，看是否出现旧任务成功率下降、语言指令理解退化或动作分布漂移。</p>
 <p><strong>易错</strong>：LoRA 省显存但不自动防遗忘；学习率、rank、训练步数和 replay 数据同样关键。</p>
+</details>
+<hr />
+<h2 id="b-分层协作专题补充3-题">§B 分层协作专题补充（3 题）</h2>
+<p>以下问题围绕 System 0／1／2 的通用协作展开。它们依据技术资料编写，标为专题补充·非面经，不计面经频次。</p>
+<details class="qa qa-topic" id="q69">
+<summary><span class="lv lv-l2">L2</span> <span class="freq">专题补充·非面经</span> <b>Q69</b> · 策略调用频率、动作执行频率与底层控制频率有什么区别？</summary>
+<p><strong>答</strong>：策略调用频率是每秒重新运行模型的次数；动作执行频率是每秒向控制器下发多少个动作目标；底层控制频率是利用本体反馈更新执行器指令的速度。一次策略推理可以产生多个动作，因此三者不必相同。频率应按模型延迟、环境变化速度和控制器带宽选，并检查最坏延迟、抖动与观测时效。</p>
+<p><strong>易错</strong>：高频下发旧动作不等于高频感知与决策；S0／1／2 的编号也不自带固定 Hz。</p>
+<p><strong>核验</strong>：<a href="https://www.pi.website/research/real_time_chunking">RTC 作者说明</a>、<a href="https://design.ros2.org/articles/realtime_background.html">ROS 2 实时系统说明</a>。</p>
+</details>
+<details class="qa qa-topic" id="q70">
+<summary><span class="lv lv-l3">L3</span> <span class="freq">专题补充·非面经</span> <b>Q70</b> · 快慢系统异步运行时，怎样处理旧观测、新目标和动作块冲突？</summary>
+<p><strong>答</strong>：可按以下思路设计协作接口：给观测、子目标与动作块记录时间戳、版本和有效期。S1 在 S2 计算期间继续依据新观测执行仍有效的目标；新结果返回后，先检查目标是否过期或已被替代，再在可控边界切换。切换动作块时，核对哪些动作已经执行，哪些已进入执行队列且无法撤回，再接上新动作。目标失效、超时或接触异常时，按硬件和任务预设停止、保持或回退，并反馈给上层。</p>
+<p><strong>易错</strong>：异步不等于把请求并行发出就完成协作；平滑拼接不能保证动作可行，停止或保持也需按场景验证。</p>
+<p><strong>核验</strong>：<a href="https://www.figure.ai/news/helix">Helix 官方架构与训练</a>、<a href="https://www.pi.website/research/real_time_chunking">RTC 作者说明</a>、<a href="https://design.ros2.org/articles/realtime_background.html">ROS 2 实时系统说明</a>。本答为依据异步控制原则整理的工程建议，不代表所引系统逐项采用了上述接口。</p>
+</details>
+<details class="qa qa-topic" id="q71">
+<summary><span class="lv lv-l2">L2</span> <span class="freq">专题补充·非面经</span> <b>Q71</b> · 分层架构和端到端训练冲突吗？怎样判断是否需要分层？</summary>
+<p><strong>答</strong>：分层描述模块职责，端到端训练描述损失能否跨模块联合优化，两者并不冲突。Helix 和 GR00T N1 都有职责分工，也有联合训练。是否分层取决于语义推理与控制的时延差异、动作接口、数据条件和调试需求。可以比较单体策略与分层方案的成功率、响应延迟、错误恢复和维护成本。</p>
+<p><strong>易错</strong>：不能把分层等同于独立训练，也不能把端到端等同于一个网络直接输出力矩；选型要说明收益与接口代价。</p>
+<p><strong>核验</strong>：<a href="https://www.figure.ai/news/helix">Helix 官方架构与训练</a>、<a href="https://arxiv.org/abs/2503.14734">GR00T N1 原论文</a>。</p>
 </details>
 <hr />
 <h2 id="h-手撕代码9-题">§H 手撕代码（9 题）</h2>
@@ -1192,8 +1214,8 @@ def flow_matching_loss(model, obs, action):
 <footer class="aris-footer">
   Generated by <a href="https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep/blob/main/skills/render-html/SKILL.md">ARIS <code>/render-html</code></a> ·
   source path <code>docs/interviews/03_vla_il.md</code> ·
-  SHA256 <code>fb8600672c42</code> ·
-  generated at 2026-10-19 01:18 UTC.
+  SHA256 <code>b9b39d9d8a20</code> ·
+  generated at 2026-12-03 06:44 UTC.
   This is a generated view — edit the source Markdown, then re-render.
 </footer>
 </main>
@@ -1201,3 +1223,4 @@ def flow_matching_loss(model, obs, action):
 </div>
 </body>
 </html>
+

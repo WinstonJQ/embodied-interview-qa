@@ -63,5 +63,83 @@
       "code_correctness"
     ],
     "code_audit_summary": "8 题代码 ≤30 行；关键 API 正确（rsample/reparam，F.normalize dim=-1，bucketize 边界，cosine schedule，KL 闭式，cross-attn 形状）。涉及 DDPM/CLIP/ACT/DAgger/KV cache 5 个 VLA 标志性算法。"
-  }
+  },
+  "scoped_updates": [
+    {
+      "date": "2026-12-03",
+      "reviewer_models": [
+        "gpt-6.2-astra",
+        "gpt-6.2-astra"
+      ],
+      "reviewers": [
+        "astra_technical_review",
+        "astra_language_review"
+      ],
+      "verdict": "PASS",
+      "rounds": 2,
+      "review_reports": [
+        "notes/reviews/2026-12-03_astra_technical.json",
+        "notes/reviews/2026-12-03_astra_language.json"
+      ],
+      "fixes": [
+        "Q12 将任务样本数不等时的平均值必然不同修正为可能不同，并明确进度与耗时定义",
+        "Q03 首句补齐桌面抓取、放置任务",
+        "Q14 补充数据泄漏的一手来源",
+        "Q69、Q70 与 Q05、Q16、Q17 改用更清楚的表达；Q70 说明工程建议性质"
+      ],
+      "checks": {
+        "answer_correctness": "PASS",
+        "language_naturalness": "PASS",
+        "definitions_and_boundaries": "PASS",
+        "source_labels": "PASS",
+        "difficulty": "PASS",
+        "length_le_350": "PASS",
+        "details_structure": "PASS"
+      },
+      "key_facts_verified": [
+        "S0/S1/S2 按功能理解，边界依架构而异；Helix 02 的 S0 为学习控制器",
+        "分层与联合端到端训练不冲突；策略调用、动作执行和底层控制频率不同",
+        "六类 Benchmark 的定义、任务与协议边界",
+        "两种成功率平均在任务试验数不等时可能不同；点估计不构成可靠提升证据",
+        "21 道新题全部非面经，不计频次"
+      ],
+      "sources_consulted": [
+        "https://www.figure.ai/news/helix-02",
+        "https://www.figure.ai/news/helix",
+        "https://arxiv.org/abs/2503.14734",
+        "https://github.com/Lifelong-Robot-Learning/LIBERO",
+        "https://github.com/sylvestf/LIBERO-plus",
+        "https://robotwin-platform.github.io/leaderboard.html",
+        "https://simpler-env.github.io/",
+        "https://robocasa.ai/leaderboard.html",
+        "https://behavior.stanford.edu/",
+        "https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm",
+        "https://arxiv.org/abs/2108.13264",
+        "https://openvla-oft.github.io/",
+        "https://www.pi.website/research/real_time_chunking",
+        "https://design.ros2.org/articles/realtime_background.html",
+        "https://arxiv.org/html/2503.14734v2",
+        "https://scikit-learn.org/stable/common_pitfalls.html#data-leakage"
+      ],
+      "reviewed_files_sha256": {
+        "docs/interviews/03_vla_il.md": "b9b39d9d8a202bc51f0ae758760936f14a77980f815a18beeea44e2dd4c34bf9",
+        "docs/interviews/10_evaluation.md": "e8540ff346a8369b1e4ad47ecc9b92e236e46f862f5a308378ff50024f0d8210"
+      },
+      "scope": [
+        "Q43",
+        "Q69",
+        "Q70",
+        "Q71"
+      ],
+      "limitation": "本次只评审这4题，不代表卷三旧题与历史频次均已复核。",
+      "render_validation": {
+        "markdown_html_source_hash": "PASS",
+        "details_closed_and_default_folded": "PASS",
+        "unique_ids_and_internal_anchors": "PASS",
+        "question_counts_and_difficulty": "PASS",
+        "responsive_css_and_viewport_present": "PASS",
+        "browser_visual_check": "NOT_RUN: execution environment has no usable Chromium binary"
+      }
+    }
+  ]
 }

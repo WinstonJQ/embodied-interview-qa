@@ -1,0 +1,462 @@
+{
+  "reviewer_model": "gpt-6.2-astra",
+  "scope": "卷三 Q43、Q69、Q70、Q71 和卷十 Q01 至 Q18，共 22 题",
+  "verdict": "PASS",
+  "blocking_issues": [],
+  "warnings": [],
+  "sources_consulted": [
+    "https://www.figure.ai/news/helix-02",
+    "https://www.figure.ai/news/helix",
+    "https://arxiv.org/abs/2503.14734",
+    "https://github.com/Lifelong-Robot-Learning/LIBERO",
+    "https://github.com/sylvestf/LIBERO-plus",
+    "https://robotwin-platform.github.io/leaderboard.html",
+    "https://simpler-env.github.io/",
+    "https://robocasa.ai/leaderboard.html",
+    "https://behavior.stanford.edu/",
+    "https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm",
+    "https://arxiv.org/abs/2108.13264",
+    "https://openvla-oft.github.io/",
+    "https://www.pi.website/research/real_time_chunking",
+    "https://design.ros2.org/articles/realtime_background.html",
+    "https://arxiv.org/html/2503.14734v2",
+    "https://scikit-learn.org/stable/common_pitfalls.html#data-leakage"
+  ],
+  "key_facts_verified": [
+    "定义与架构实例分清，Helix 02 的 S1 输出全身关节目标，S0 跟踪。",
+    "策略调用、动作目标下发、反馈控制三个频率表述准确。",
+    "区分过期目标和动作连续性，工程建议合理。",
+    "两例确有联合训练。",
+    "工具、样本和实验协议区分清楚。",
+    "作者明确 LIBERO-90/10 的预训练及下游用途。",
+    "七类扰动与官方范围吻合。",
+    "双臂操作与两种评测条件准确。",
+    "真实配置映射至仿真及限定设置的排序验证准确。",
+    "原子、已见组合和未见组合与官方榜单吻合。",
+    "家庭需求调查、一千类活动和 OmniGibson 正确。",
+    "基准与对照选择可操作。",
+    "已交代预训练覆盖、测试时适应及未见任务留出单位。",
+    "公平排名与因果归因边界合理。",
+    "排查有序，可将核验链接细化至评测代码。",
+    "已补全进度计分和耗时口径；任务样本量不等时两种平均可能不同，修订准确。",
+    "Wilson 用于单比例，模型差值应按配对关系和抽样层级估计。",
+    "轨迹分组、训练集归一化、避免验证阶段看测试集的原则正确。",
+    "换指令与同义改写的作用区分准确。",
+    "暂停仿真忽略推理过程中的动态变化，须区分时钟与频率。",
+    "组合消融、交互影响与多随机种子处理合理。",
+    "同硬件交错比较可行，仿真结果外推有限。"
+  ],
+  "reviewed_files_sha256": {
+    "docs/interviews/03_vla_il.md": "b9b39d9d8a202bc51f0ae758760936f14a77980f815a18beeea44e2dd4c34bf9",
+    "docs/interviews/10_evaluation.md": "e8540ff346a8369b1e4ad47ecc9b92e236e46f862f5a308378ff50024f0d8210",
+    "notes/2026-12-03_systems_evaluation_research.md": "86d229b0f88b14d0dfaa5700a5dd9bf77100bfc2754780e1451804d876ec10f3"
+  },
+  "checks": [
+    {
+      "question": "卷3 Q43",
+      "body_chars": 295,
+      "topic_label": false,
+      "historical_pending": true,
+      "review": "定义与架构实例分清，Helix 02 的 S1 输出全身关节目标，S0 跟踪。"
+    },
+    {
+      "question": "卷3 Q69",
+      "body_chars": 165,
+      "topic_label": true,
+      "historical_pending": false,
+      "review": "策略调用、动作目标下发、反馈控制三个频率表述准确。"
+    },
+    {
+      "question": "卷3 Q70",
+      "body_chars": 215,
+      "topic_label": true,
+      "historical_pending": false,
+      "review": "区分过期目标和动作连续性，工程建议合理。"
+    },
+    {
+      "question": "卷3 Q71",
+      "body_chars": 177,
+      "topic_label": true,
+      "historical_pending": false,
+      "review": "两例确有联合训练。"
+    },
+    {
+      "question": "卷10 Q01",
+      "body_chars": 164,
+      "topic_label": true,
+      "historical_pending": false,
+      "review": "工具、样本和实验协议区分清楚。"
+    },
+    {
+      "question": "卷10 Q02",
+      "body_chars": 214,
+      "topic_label": true,
+      "historical_pending": false,
+      "review": "作者明确 LIBERO-90/10 的预训练及下游用途。"
+    },
+    {
+      "question": "卷10 Q03",
+      "body_chars": 181,
+      "topic_label": true,
+      "historical_pending": false,
+      "review": "七类扰动与官方范围吻合。"
+    },
+    {
+      "question": "卷10 Q04",
+      "body_chars": 211,
+      "topic_label": true,
+      "historical_pending": false,
+      "review": "双臂操作与两种评测条件准确。"
+    },
+    {
+      "question": "卷10 Q05",
+      "body_chars": 171,
+      "topic_label": true,
+      "historical_pending": false,
+      "review": "真实配置映射至仿真及限定设置的排序验证准确。"
+    },
+    {
+      "question": "卷10 Q06",
+      "body_chars": 187,
+      "topic_label": true,
+      "historical_pending": false,
+      "review": "原子、已见组合和未见组合与官方榜单吻合。"
+    },
+    {
+      "question": "卷10 Q07",
+      "body_chars": 173,
+      "topic_label": true,
+      "historical_pending": false,
+      "review": "家庭需求调查、一千类活动和 OmniGibson 正确。"
+    },
+    {
+      "question": "卷10 Q08",
+      "body_chars": 196,
+      "topic_label": true,
+      "historical_pending": false,
+      "review": "基准与对照选择可操作。"
+    },
+    {
+      "question": "卷10 Q09",
+      "body_chars": 177,
+      "topic_label": true,
+      "historical_pending": false,
+      "review": "已交代预训练覆盖、测试时适应及未见任务留出单位。"
+    },
+    {
+      "question": "卷10 Q10",
+      "body_chars": 165,
+      "topic_label": true,
+      "historical_pending": false,
+      "review": "公平排名与因果归因边界合理。"
+    },
+    {
+      "question": "卷10 Q11",
+      "body_chars": 168,
+      "topic_label": true,
+      "historical_pending": false,
+      "review": "排查有序，可将核验链接细化至评测代码。"
+    },
+    {
+      "question": "卷10 Q12",
+      "body_chars": 196,
+      "topic_label": true,
+      "historical_pending": false,
+      "review": "已补全进度计分和耗时口径；任务样本量不等时两种平均可能不同，修订准确。"
+    },
+    {
+      "question": "卷10 Q13",
+      "body_chars": 165,
+      "topic_label": true,
+      "historical_pending": false,
+      "review": "Wilson 用于单比例，模型差值应按配对关系和抽样层级估计。"
+    },
+    {
+      "question": "卷10 Q14",
+      "body_chars": 167,
+      "topic_label": true,
+      "historical_pending": false,
+      "review": "轨迹分组、训练集归一化、避免验证阶段看测试集的原则正确。"
+    },
+    {
+      "question": "卷10 Q15",
+      "body_chars": 156,
+      "topic_label": true,
+      "historical_pending": false,
+      "review": "换指令与同义改写的作用区分准确。"
+    },
+    {
+      "question": "卷10 Q16",
+      "body_chars": 175,
+      "topic_label": true,
+      "historical_pending": false,
+      "review": "暂停仿真忽略推理过程中的动态变化，须区分时钟与频率。"
+    },
+    {
+      "question": "卷10 Q17",
+      "body_chars": 170,
+      "topic_label": true,
+      "historical_pending": false,
+      "review": "组合消融、交互影响与多随机种子处理合理。"
+    },
+    {
+      "question": "卷10 Q18",
+      "body_chars": 174,
+      "topic_label": true,
+      "historical_pending": false,
+      "review": "同硬件交错比较可行，仿真结果外推有限。"
+    }
+  ],
+  "rounds": [
+    {
+      "reviewer_model": "gpt-6.2-astra",
+      "scope": "卷三 Q43、Q69、Q70、Q71 和卷十 Q01 至 Q18，共 22 题",
+      "verdict": "WARN",
+      "blocking_issues": [
+        {
+          "id": "卷十 Q12",
+          "finding": "各任务试验数不等时，任务等权与按试验加权的结果仍可能相等。原文称会不同。题干同时问进度与耗时定义，正文只谈如何汇报。",
+          "fix": "改为可能不同；补一句进度可按满足目标条件的比例计算，写清耗时的起止点和时钟。"
+        }
+      ],
+      "warnings": [
+        "卷十 Q14 现有基准网址只直接支持泛化划分，建议加 scikit-learn 数据泄漏文档。",
+        "卷三 Q70 的时间戳、有效期是工程建议，现有引文直接支持异步运行与动作块衔接，不宜读作 Helix 或 RTC 规定了完整协议。",
+        "卷十 Q03 可给出一个取放任务例子，以便读者脱离卷十 Q02 单独复习。"
+      ],
+      "sources_consulted": [
+        "https://www.figure.ai/news/helix-02",
+        "https://www.figure.ai/news/helix",
+        "https://arxiv.org/abs/2503.14734",
+        "https://github.com/Lifelong-Robot-Learning/LIBERO",
+        "https://github.com/sylvestf/LIBERO-plus",
+        "https://robotwin-platform.github.io/leaderboard.html",
+        "https://simpler-env.github.io/",
+        "https://robocasa.ai/leaderboard.html",
+        "https://behavior.stanford.edu/",
+        "https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm",
+        "https://arxiv.org/abs/2108.13264",
+        "https://openvla-oft.github.io/",
+        "https://www.pi.website/research/real_time_chunking",
+        "https://design.ros2.org/articles/realtime_background.html",
+        "https://arxiv.org/html/2503.14734v2",
+        "https://scikit-learn.org/stable/common_pitfalls.html#data-leakage"
+      ],
+      "key_facts_verified": [
+        "定义与架构实例分清，Helix 02 的 S1 输出全身关节目标，S0 跟踪。",
+        "策略调用、动作目标下发、反馈控制三个频率表述准确。",
+        "区分过期目标和动作连续性，工程建议合理。",
+        "两例确有联合训练。",
+        "工具、样本和实验协议区分清楚。",
+        "作者明确 LIBERO-90/10 的预训练及下游用途。",
+        "七类扰动与官方范围吻合。",
+        "双臂操作与两种评测条件准确。",
+        "真实配置映射至仿真及限定设置的排序验证准确。",
+        "原子、已见组合和未见组合与官方榜单吻合。",
+        "家庭需求调查、一千类活动和 OmniGibson 正确。",
+        "基准与对照选择可操作。",
+        "已交代预训练覆盖、测试时适应及未见任务留出单位。",
+        "公平排名与因果归因边界合理。",
+        "排查有序，可将核验链接细化至评测代码。",
+        "任务平均与逐试验平均的等价条件表述需修订。",
+        "Wilson 用于单比例，模型差值应按配对关系和抽样层级估计。",
+        "轨迹分组、训练集归一化、避免验证阶段看测试集的原则正确。",
+        "换指令与同义改写的作用区分准确。",
+        "暂停仿真忽略推理过程中的动态变化，须区分时钟与频率。",
+        "组合消融、交互影响与多随机种子处理合理。",
+        "同硬件交错比较可行，仿真结果外推有限。"
+      ],
+      "reviewed_files_sha256": {
+        "docs/interviews/03_vla_il.md": "60719d1212c602b339f3338517b8aa4351430685510a08a9066f272745a3518f",
+        "docs/interviews/10_evaluation.md": "e7274b2eaafc12e8dc0f7a34f2b66402d5e64d49fadac68d90843ba96ef98be7",
+        "notes/2026-12-03_systems_evaluation_research.md": "fa13dc439bc60f047f404c93049e0aefbd51615b37e73cebb8b83a280fdfe606"
+      },
+      "checks": [
+        {
+          "question": "卷3 Q43",
+          "body_chars": 295,
+          "topic_label": false,
+          "historical_pending": true,
+          "review": "定义与架构实例分清，Helix 02 的 S1 输出全身关节目标，S0 跟踪。"
+        },
+        {
+          "question": "卷3 Q69",
+          "body_chars": 164,
+          "topic_label": true,
+          "historical_pending": false,
+          "review": "策略调用、动作目标下发、反馈控制三个频率表述准确。"
+        },
+        {
+          "question": "卷3 Q70",
+          "body_chars": 180,
+          "topic_label": true,
+          "historical_pending": false,
+          "review": "区分过期目标和动作连续性，工程建议合理。"
+        },
+        {
+          "question": "卷3 Q71",
+          "body_chars": 177,
+          "topic_label": true,
+          "historical_pending": false,
+          "review": "两例确有联合训练。"
+        },
+        {
+          "question": "卷10 Q01",
+          "body_chars": 164,
+          "topic_label": true,
+          "historical_pending": false,
+          "review": "工具、样本和实验协议区分清楚。"
+        },
+        {
+          "question": "卷10 Q02",
+          "body_chars": 214,
+          "topic_label": true,
+          "historical_pending": false,
+          "review": "作者明确 LIBERO-90/10 的预训练及下游用途。"
+        },
+        {
+          "question": "卷10 Q03",
+          "body_chars": 174,
+          "topic_label": true,
+          "historical_pending": false,
+          "review": "七类扰动与官方范围吻合。"
+        },
+        {
+          "question": "卷10 Q04",
+          "body_chars": 211,
+          "topic_label": true,
+          "historical_pending": false,
+          "review": "双臂操作与两种评测条件准确。"
+        },
+        {
+          "question": "卷10 Q05",
+          "body_chars": 172,
+          "topic_label": true,
+          "historical_pending": false,
+          "review": "真实配置映射至仿真及限定设置的排序验证准确。"
+        },
+        {
+          "question": "卷10 Q06",
+          "body_chars": 187,
+          "topic_label": true,
+          "historical_pending": false,
+          "review": "原子、已见组合和未见组合与官方榜单吻合。"
+        },
+        {
+          "question": "卷10 Q07",
+          "body_chars": 173,
+          "topic_label": true,
+          "historical_pending": false,
+          "review": "家庭需求调查、一千类活动和 OmniGibson 正确。"
+        },
+        {
+          "question": "卷10 Q08",
+          "body_chars": 196,
+          "topic_label": true,
+          "historical_pending": false,
+          "review": "基准与对照选择可操作。"
+        },
+        {
+          "question": "卷10 Q09",
+          "body_chars": 177,
+          "topic_label": true,
+          "historical_pending": false,
+          "review": "已交代预训练覆盖、测试时适应及未见任务留出单位。"
+        },
+        {
+          "question": "卷10 Q10",
+          "body_chars": 165,
+          "topic_label": true,
+          "historical_pending": false,
+          "review": "公平排名与因果归因边界合理。"
+        },
+        {
+          "question": "卷10 Q11",
+          "body_chars": 168,
+          "topic_label": true,
+          "historical_pending": false,
+          "review": "排查有序，可将核验链接细化至评测代码。"
+        },
+        {
+          "question": "卷10 Q12",
+          "body_chars": 157,
+          "topic_label": true,
+          "historical_pending": false,
+          "review": "任务平均与逐试验平均的等价条件表述需修订。"
+        },
+        {
+          "question": "卷10 Q13",
+          "body_chars": 165,
+          "topic_label": true,
+          "historical_pending": false,
+          "review": "Wilson 用于单比例，模型差值应按配对关系和抽样层级估计。"
+        },
+        {
+          "question": "卷10 Q14",
+          "body_chars": 167,
+          "topic_label": true,
+          "historical_pending": false,
+          "review": "轨迹分组、训练集归一化、避免验证阶段看测试集的原则正确。"
+        },
+        {
+          "question": "卷10 Q15",
+          "body_chars": 156,
+          "topic_label": true,
+          "historical_pending": false,
+          "review": "换指令与同义改写的作用区分准确。"
+        },
+        {
+          "question": "卷10 Q16",
+          "body_chars": 168,
+          "topic_label": true,
+          "historical_pending": false,
+          "review": "暂停仿真忽略推理过程中的动态变化，须区分时钟与频率。"
+        },
+        {
+          "question": "卷10 Q17",
+          "body_chars": 164,
+          "topic_label": true,
+          "historical_pending": false,
+          "review": "组合消融、交互影响与多随机种子处理合理。"
+        },
+        {
+          "question": "卷10 Q18",
+          "body_chars": 174,
+          "topic_label": true,
+          "historical_pending": false,
+          "review": "同硬件交错比较可行，仿真结果外推有限。"
+        }
+      ]
+    },
+    {
+      "verdict": "PASS",
+      "covered_questions": 22,
+      "corrections": [
+        "卷十 Q12 数学结论与指标定义已修正。",
+        "卷十 Q14 已加入直接支持训练集归一化的资料。",
+        "卷十 Q03 补充任务，卷三 Q70 标明设计建议。",
+        "卷三 Q69、Q70 及卷十 Q05、Q16、Q17 的措辞调整保留原义。"
+      ],
+      "reviewed_files_sha256": {
+        "docs/interviews/03_vla_il.md": "b9b39d9d8a202bc51f0ae758760936f14a77980f815a18beeea44e2dd4c34bf9",
+        "docs/interviews/10_evaluation.md": "e8540ff346a8369b1e4ad47ecc9b92e236e46f862f5a308378ff50024f0d8210",
+        "notes/2026-12-03_systems_evaluation_research.md": "86d229b0f88b14d0dfaa5700a5dd9bf77100bfc2754780e1451804d876ec10f3"
+      }
+    }
+  ],
+  "final_verification": {
+    "verdict": "PASS",
+    "covered_questions": 22,
+    "corrections": [
+      "卷十 Q12 数学结论与指标定义已修正。",
+      "卷十 Q14 已加入直接支持训练集归一化的资料。",
+      "卷十 Q03 补充任务，卷三 Q70 标明设计建议。",
+      "卷三 Q69、Q70 及卷十 Q05、Q16、Q17 的措辞调整保留原义。"
+    ],
+    "reviewed_files_sha256": {
+      "docs/interviews/03_vla_il.md": "b9b39d9d8a202bc51f0ae758760936f14a77980f815a18beeea44e2dd4c34bf9",
+      "docs/interviews/10_evaluation.md": "e8540ff346a8369b1e4ad47ecc9b92e236e46f862f5a308378ff50024f0d8210",
+      "notes/2026-12-03_systems_evaluation_research.md": "86d229b0f88b14d0dfaa5700a5dd9bf77100bfc2754780e1451804d876ec10f3"
+    }
+  }
+}

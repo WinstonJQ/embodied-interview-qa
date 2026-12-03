@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>具身智能高频面试题库 · Embodied-AI Interview QA Bank</title>
-<meta name="description" content="中文具身智能面试题库 · VLA / IL / RL / 控制 / 感知导航 / 工程系统。九卷覆盖基础面经与近期热门方向，区分历史频次、低频实录和非面经拓展。">
+<meta name="description" content="中文具身智能面试题库 · VLA / IL / RL / 控制 / 感知导航 / 工程系统。十卷覆盖基础面经与近期热门方向，区分历史频次、低频实录和非面经拓展。">
 <style>
 :root {
   --bg: #fdfcf7;
@@ -224,25 +224,25 @@ footer.foot a:hover { color: var(--primary); border-bottom-color: var(--primary)
 <header class="hero">
   <div class="eyebrow">Embodied AI Interview Prep · Open Source · Free</div>
   <h1>具身智能高频面试题库</h1>
-  <p class="subtitle">秋招复习 · 公开面经实录与标明来源的前沿学习题</p>
+  <p class="subtitle">秋招复习 · 公开面经实录与标明来源的专题问答</p>
   <p class="tagline">
-    覆盖具身智能算法岗的 <strong>9 个方向</strong>：通识基础、RL 算法、VLA / 模仿学习、世界模型 / Sim2Real、工程落地、腿足机器人运动控制 / 全身控制 / 遥操作、3D 感知 / SLAM / VLN / 零样本 ObjectNav / Embodied VLM、通用工程 coding 与系统设计，以及近期热门方向与前沿题目。
-    目录共 <strong>445 道非 N 备选题 + 19 道 N 备选</strong>，合计 464 个条目，含 84 道手撕题；其中 8 道是零面经频次的前沿拓展。
+    覆盖具身智能算法岗的 <strong>10 个方向</strong>：通识基础、RL 算法、VLA / 模仿学习、世界模型 / Sim2Real、工程落地、腿足机器人运动控制 / 全身控制 / 遥操作、3D 感知 / SLAM / VLN / 零样本 ObjectNav / Embodied VLM、通用工程 coding 与系统设计，近期热门方向，以及具身评测与实验设计。
+    目录共 <strong>466 道非 N 备选题 + 19 道 N 备选</strong>，合计 485 个条目，含 84 道手撕题；其中 8 道为非面经前沿拓展，21 道为非面经专题补充。
     旧 🔥 沿用历史记录，本轮未全面重核，不代表本季度频次；新增实录保留原始面经与岗位范围。
   </p>
 </header>
 
 <section aria-label="本轮更新">
-  <h2>2026-10 · 题库更新</h2>
+  <h2>2026-12 · 分层协作与评测专题</h2>
   <div class="legend">
-    新增 <strong>18 道低频实录</strong>、<strong>8 道前沿拓展·非面经</strong>，修订 <strong>47 道旧答案</strong>。
-    Agent / Harness 实录主要来自具身企业平台、前端与数据岗位；Jev、Astra、RSI 学习题依据技术资料编写，面经频次为 0。
-    <a href="interviews/05_engineering.html">阅读工程落地 →</a> <a href="interviews/07_perception_nav.html">阅读感知导航 →</a> <a href="interviews/09_frontier.html">🔥 阅读近期热门方向 →</a>
+    修订 <strong>System 0／1／2</strong> 的定义与边界，新增 <strong>3 道分层协作题</strong>和<strong>18 道评测专题题</strong>。
+    每个 Benchmark 先介绍定义、特点和任务，再讨论协议、复现、统计与真机验证。新题均为<strong>专题补充·非面经</strong>，不计面经频次。
+    <a href="interviews/03_vla_il.html#q43">阅读分层定义 →</a> <a href="interviews/10_evaluation.html">阅读具身评测与实验设计 →</a>
   </div>
 </section>
 
 <section>
-  <h2><span class="num">§1</span>九卷目录</h2>
+  <h2><span class="num">§1</span>十卷目录</h2>
   <div class="volumes">
 
     <div class="volume-card active">
@@ -272,9 +272,9 @@ footer.foot a:hover { color: var(--primary); border-bottom-color: var(--primary)
       <div class="vol-line">
         <span class="vol-id">VOL · 03</span>
         <span class="vol-title">VLA / 模仿学习</span>
-        <span class="vol-status s-done">77 题</span>
+        <span class="vol-status s-done">80 题</span>
       </div>
-      <p class="vol-scope">视觉-语言-动作模型（OpenVLA、RT-2、π 系列、GR00T-N1）的架构与差别；动作生成方式（Diffusion Policy、ACT、Flow Matching）的对比；模仿学习从行为克隆到 DAgger 的演进；另有数据链路、时间同步、真机排障与 LoRA / PEFT 等项目追问。可作为 VLA 算法岗的复习入口，具体考察依岗位与项目而定。</p>
+      <p class="vol-scope">视觉-语言-动作模型（OpenVLA、RT-2、π 系列、GR00T-N1）的架构与差别；动作生成方式（Diffusion Policy、ACT、Flow Matching）的对比；模仿学习从行为克隆到 DAgger 的演进；另有 System 0／1／2 定义、分层协作、数据链路、时间同步、真机排障与 LoRA / PEFT 等项目追问。可作为 VLA 算法岗的复习入口，具体考察依岗位与项目而定。</p>
       </a>
     </div>
 
@@ -344,6 +344,18 @@ footer.foot a:hover { color: var(--primary); border-bottom-color: var(--primary)
       </a>
     </div>
 
+
+    <div class="volume-card active">
+      <a href="interviews/10_evaluation.html">
+      <div class="vol-line">
+        <span class="vol-id">VOL · 10</span>
+        <span class="vol-title">具身评测与实验设计</span>
+        <span class="vol-status s-done">18 题</span>
+      </div>
+      <p class="vol-scope">先认识 LIBERO、LIBERO-Plus、RoboTwin 2.0、SimplerEnv、RoboCasa365 与 BEHAVIOR-1K 的定义和任务，再复习评测协议、公平比较、复现排障、成功率统计、泛化、实时性与真机验证。全部为专题补充·非面经，适合准备项目与实验追问。</p>
+      </a>
+    </div>
+
   </div>
 </section>
 
@@ -357,6 +369,7 @@ footer.foot a:hover { color: var(--primary); border-bottom-color: var(--primary)
     <div class="legend-line"><span class="freq">低频实录·1源</span> 本轮找到一份独立经历，不足以称高频；同一候选人同公司多轮只计一份</div>
     <div class="legend-line">🔥 近期热门方向：卷九标题中的火苗表示近期关注主题，不是面经次数或热度排名</div>
     <div class="legend-line"><span class="freq">前沿拓展·非面经</span> 依据原论文或官方文档整理的 F 编号学习题；零面经频次，不表示企业问过</div>
+    <div class="legend-line"><span class="freq">专题补充·非面经</span> 依据技术资料整理的通用架构与实验问答；不计面经次数</div>
     <div class="legend-line"><span class="freq">补充 / N</span> 沿用的补充题或备选题；目录题数并非高频题数量</div>
   </div>
 </section>
@@ -387,3 +400,4 @@ footer.foot a:hover { color: var(--primary); border-bottom-color: var(--primary)
 </div>
 </body>
 </html>
+

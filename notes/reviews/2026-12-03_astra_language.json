@@ -1,0 +1,396 @@
+{
+  "reviewer_model": "gpt-6.2-astra",
+  "scope": [
+    "03/Q43",
+    "03/Q69",
+    "03/Q70",
+    "03/Q71",
+    "10/Q01",
+    "10/Q02",
+    "10/Q03",
+    "10/Q04",
+    "10/Q05",
+    "10/Q06",
+    "10/Q07",
+    "10/Q08",
+    "10/Q09",
+    "10/Q10",
+    "10/Q11",
+    "10/Q12",
+    "10/Q13",
+    "10/Q14",
+    "10/Q15",
+    "10/Q16",
+    "10/Q17",
+    "10/Q18"
+  ],
+  "verdict": "PASS",
+  "checks": {
+    "03/Q43": {
+      "assessment": "三层职责及接口举例清楚，已注明不是统一标准。",
+      "answer_and_pitfall_visible_nonspace_chars": 295,
+      "difficulty": "L2",
+      "frequency": null
+    },
+    "03/Q69": {
+      "assessment": "三个频率边界正确。",
+      "answer_and_pitfall_visible_nonspace_chars": 165,
+      "difficulty": "L2",
+      "frequency": 0
+    },
+    "03/Q70": {
+      "assessment": "异步切换的条件与失效处理齐全。",
+      "answer_and_pitfall_visible_nonspace_chars": 215,
+      "difficulty": "L3",
+      "frequency": 0
+    },
+    "03/Q71": {
+      "assessment": "分层与联合训练的维度区分正确。",
+      "answer_and_pitfall_visible_nonspace_chars": 177,
+      "difficulty": "L2",
+      "frequency": 0
+    },
+    "10/Q01": {
+      "assessment": "工具、样本、规则区分清楚。",
+      "answer_and_pitfall_visible_nonspace_chars": 164,
+      "difficulty": "L1",
+      "frequency": 0
+    },
+    "10/Q02": {
+      "assessment": "终身学习设置与当代微调协议区分清楚。",
+      "answer_and_pitfall_visible_nonspace_chars": 216,
+      "difficulty": "L1",
+      "frequency": 0
+    },
+    "10/Q03": {
+      "assessment": "首句明确桌面操作鲁棒性及抓取、放置任务。",
+      "answer_and_pitfall_visible_nonspace_chars": 182,
+      "difficulty": "L2",
+      "frequency": 0
+    },
+    "10/Q04": {
+      "assessment": "双臂任务、训练与评测的环境条件都已说明。",
+      "answer_and_pitfall_visible_nonspace_chars": 211,
+      "difficulty": "L2",
+      "frequency": 0
+    },
+    "10/Q05": {
+      "assessment": "视觉与控制匹配、排序适用范围都已说明。",
+      "answer_and_pitfall_visible_nonspace_chars": 171,
+      "difficulty": "L2",
+      "frequency": 0
+    },
+    "10/Q06": {
+      "assessment": "厨房任务、见过与未见的组合均有说明。",
+      "answer_and_pitfall_visible_nonspace_chars": 187,
+      "difficulty": "L2",
+      "frequency": 0
+    },
+    "10/Q07": {
+      "assessment": "一千类日常活动与比赛子集区分清楚。",
+      "answer_and_pitfall_visible_nonspace_chars": 174,
+      "difficulty": "L2",
+      "frequency": 0
+    },
+    "10/Q08": {
+      "assessment": "选型与基线以研究问题为准。",
+      "answer_and_pitfall_visible_nonspace_chars": 196,
+      "difficulty": "L2",
+      "frequency": 0
+    },
+    "10/Q09": {
+      "assessment": "零样本须交代参照物，四类标签可以重叠。",
+      "answer_and_pitfall_visible_nonspace_chars": 178,
+      "difficulty": "L2",
+      "frequency": 0
+    },
+    "10/Q10": {
+      "assessment": "同协议与改模型的因果归因已区分。",
+      "answer_and_pitfall_visible_nonspace_chars": 165,
+      "difficulty": "L2",
+      "frequency": 0
+    },
+    "10/Q11": {
+      "assessment": "排查流程完整。",
+      "answer_and_pitfall_visible_nonspace_chars": 168,
+      "difficulty": "L2",
+      "frequency": 0
+    },
+    "10/Q12": {
+      "assessment": "完整成功率与进度分别计分，耗时交代起止和时钟，两种均值的关系正确。",
+      "answer_and_pitfall_visible_nonspace_chars": 196,
+      "difficulty": "L2",
+      "frequency": 0
+    },
+    "10/Q13": {
+      "assessment": "区分单比例区间、差值区间与配对设计。",
+      "answer_and_pitfall_visible_nonspace_chars": 165,
+      "difficulty": "L3",
+      "frequency": 0
+    },
+    "10/Q14": {
+      "assessment": "划分单位和预训练重合风险交代清楚。",
+      "answer_and_pitfall_visible_nonspace_chars": 167,
+      "difficulty": "L2",
+      "frequency": 0
+    },
+    "10/Q15": {
+      "assessment": "固定初态切换指令，能比仅测同义改写更好检验语言依赖。",
+      "answer_and_pitfall_visible_nonspace_chars": 156,
+      "difficulty": "L2",
+      "frequency": 0
+    },
+    "10/Q16": {
+      "assessment": "仿真时间与实际耗时区分清楚。",
+      "answer_and_pitfall_visible_nonspace_chars": 175,
+      "difficulty": "L2",
+      "frequency": 0
+    },
+    "10/Q17": {
+      "assessment": "交互作用和等预算的局限都有交代。",
+      "answer_and_pitfall_visible_nonspace_chars": 170,
+      "difficulty": "L2",
+      "frequency": 0
+    },
+    "10/Q18": {
+      "assessment": "同时考虑交错执行、人工干预和失败归因。",
+      "answer_and_pitfall_visible_nonspace_chars": 174,
+      "difficulty": "L3",
+      "frequency": 0
+    }
+  },
+  "blocking_issues": [],
+  "warnings": [],
+  "sources_consulted": [
+    "https://www.figure.ai/news/helix-02",
+    "https://github.com/Lifelong-Robot-Learning/LIBERO",
+    "https://github.com/sylvestf/LIBERO-plus",
+    "https://robotwin-platform.github.io/leaderboard.html",
+    "https://simpler-env.github.io/",
+    "https://robocasa.ai/leaderboard.html",
+    "https://behavior.stanford.edu/"
+  ],
+  "key_facts_verified": [
+    "共22题，卷三Q43为旧题，其余21题标记为专题补充·非面经。",
+    "所审题在卷内及跨卷均无实质重复。评测复现、统计和消融各自回答不同的问题。",
+    "六个基准的类别和主要特点符合官方描述。",
+    "难度区分合理，Q70、Q13、Q18均要求综合判断。"
+  ],
+  "reviewed_files_sha256": {
+    "docs/interviews/03_vla_il.md": "b9b39d9d8a202bc51f0ae758760936f14a77980f815a18beeea44e2dd4c34bf9",
+    "docs/interviews/10_evaluation.md": "e8540ff346a8369b1e4ad47ecc9b92e236e46f862f5a308378ff50024f0d8210",
+    "notes/2026-12-03_systems_evaluation_research.md": "86d229b0f88b14d0dfaa5700a5dd9bf77100bfc2754780e1451804d876ec10f3"
+  },
+  "rounds": [
+    {
+      "verdict": "WARN",
+      "blocking_issues": [
+        {
+          "question": "10/Q03",
+          "original": "在 LIBERO 操作任务上系统加入扰动",
+          "replacement": "LIBERO-Plus 是一个仿真基准，用来检验机器人在视角、物体布局等条件变化后，还能否按指令完成桌面抓放等任务。"
+        },
+        {
+          "question": "10/Q12",
+          "original": "二者在任务试验数不同时会不同",
+          "replacement": "各任务试验数相同时，两种算法结果相同；试验数不同时，结果可能不同。另补：可按事先约定的子目标计算完成比例，并说明各步骤如何计分。"
+        }
+      ],
+      "warnings": [
+        {
+          "question": "03/Q69",
+          "original": "每秒消费并下发多少个动作目标",
+          "replacement": "每秒向控制器下发多少个动作目标"
+        },
+        {
+          "question": "03/Q70",
+          "original": "动作块须对齐已执行位置与已承诺动作",
+          "replacement": "切换动作块时，先核对哪些动作已经执行，哪些已进入执行队列且无法撤回，再接上新动作。"
+        },
+        {
+          "question": "10/Q05",
+          "original": "它是评估已有策略的 Real-to-Sim 路线",
+          "replacement": "它按真机条件搭建仿真，用来评估已有策略。"
+        },
+        {
+          "question": "10/Q16",
+          "original": "实际墙钟耗时",
+          "replacement": "从开始到结束实际经过的时间"
+        },
+        {
+          "question": "10/Q17",
+          "original": "训练多种子",
+          "replacement": "用多个随机种子重复训练"
+        }
+      ],
+      "checks": {
+        "03/Q43": {
+          "assessment": "三层职责及接口举例清楚，已注明不是统一标准。",
+          "answer_and_pitfall_visible_nonspace_chars": 295,
+          "difficulty": "L2",
+          "frequency": null
+        },
+        "03/Q69": {
+          "assessment": "三个频率边界正确。",
+          "answer_and_pitfall_visible_nonspace_chars": 164,
+          "difficulty": "L2",
+          "frequency": 0
+        },
+        "03/Q70": {
+          "assessment": "异步切换的条件与失效处理齐全。",
+          "answer_and_pitfall_visible_nonspace_chars": 180,
+          "difficulty": "L3",
+          "frequency": 0
+        },
+        "03/Q71": {
+          "assessment": "分层与联合训练的维度区分正确。",
+          "answer_and_pitfall_visible_nonspace_chars": 177,
+          "difficulty": "L2",
+          "frequency": 0
+        },
+        "10/Q01": {
+          "assessment": "工具、样本、规则区分清楚。",
+          "answer_and_pitfall_visible_nonspace_chars": 164,
+          "difficulty": "L1",
+          "frequency": 0
+        },
+        "10/Q02": {
+          "assessment": "终身学习设置与当代微调协议区分清楚。",
+          "answer_and_pitfall_visible_nonspace_chars": 216,
+          "difficulty": "L1",
+          "frequency": 0
+        },
+        "10/Q03": {
+          "assessment": "七类扰动齐全，首句缺任务例子。",
+          "answer_and_pitfall_visible_nonspace_chars": 175,
+          "difficulty": "L2",
+          "frequency": 0
+        },
+        "10/Q04": {
+          "assessment": "双臂任务、训练与评测的环境条件都已说明。",
+          "answer_and_pitfall_visible_nonspace_chars": 211,
+          "difficulty": "L2",
+          "frequency": 0
+        },
+        "10/Q05": {
+          "assessment": "视觉与控制匹配、排序适用范围都已说明。",
+          "answer_and_pitfall_visible_nonspace_chars": 174,
+          "difficulty": "L2",
+          "frequency": 0
+        },
+        "10/Q06": {
+          "assessment": "厨房任务、见过与未见的组合均有说明。",
+          "answer_and_pitfall_visible_nonspace_chars": 187,
+          "difficulty": "L2",
+          "frequency": 0
+        },
+        "10/Q07": {
+          "assessment": "一千类日常活动与比赛子集区分清楚。",
+          "answer_and_pitfall_visible_nonspace_chars": 174,
+          "difficulty": "L2",
+          "frequency": 0
+        },
+        "10/Q08": {
+          "assessment": "选型与基线以研究问题为准。",
+          "answer_and_pitfall_visible_nonspace_chars": 196,
+          "difficulty": "L2",
+          "frequency": 0
+        },
+        "10/Q09": {
+          "assessment": "零样本须交代参照物，四类标签可以重叠。",
+          "answer_and_pitfall_visible_nonspace_chars": 178,
+          "difficulty": "L2",
+          "frequency": 0
+        },
+        "10/Q10": {
+          "assessment": "同协议与改模型的因果归因已区分。",
+          "answer_and_pitfall_visible_nonspace_chars": 165,
+          "difficulty": "L2",
+          "frequency": 0
+        },
+        "10/Q11": {
+          "assessment": "排查流程完整。",
+          "answer_and_pitfall_visible_nonspace_chars": 168,
+          "difficulty": "L2",
+          "frequency": 0
+        },
+        "10/Q12": {
+          "assessment": "加权均值结论需改，题面所问的进度缺少定义。",
+          "answer_and_pitfall_visible_nonspace_chars": 157,
+          "difficulty": "L2",
+          "frequency": 0
+        },
+        "10/Q13": {
+          "assessment": "区分单比例区间、差值区间与配对设计。",
+          "answer_and_pitfall_visible_nonspace_chars": 165,
+          "difficulty": "L3",
+          "frequency": 0
+        },
+        "10/Q14": {
+          "assessment": "划分单位和预训练重合风险交代清楚。",
+          "answer_and_pitfall_visible_nonspace_chars": 167,
+          "difficulty": "L2",
+          "frequency": 0
+        },
+        "10/Q15": {
+          "assessment": "固定初态切换指令，能比仅测同义改写更好检验语言依赖。",
+          "answer_and_pitfall_visible_nonspace_chars": 156,
+          "difficulty": "L2",
+          "frequency": 0
+        },
+        "10/Q16": {
+          "assessment": "仿真时间与实际耗时区分清楚。",
+          "answer_and_pitfall_visible_nonspace_chars": 168,
+          "difficulty": "L2",
+          "frequency": 0
+        },
+        "10/Q17": {
+          "assessment": "交互作用和等预算的局限都有交代。",
+          "answer_and_pitfall_visible_nonspace_chars": 164,
+          "difficulty": "L2",
+          "frequency": 0
+        },
+        "10/Q18": {
+          "assessment": "同时考虑交错执行、人工干预和失败归因。",
+          "answer_and_pitfall_visible_nonspace_chars": 174,
+          "difficulty": "L3",
+          "frequency": 0
+        }
+      },
+      "reviewed_files_sha256": {
+        "docs/interviews/03_vla_il.md": "60719d1212c602b339f3338517b8aa4351430685510a08a9066f272745a3518f",
+        "docs/interviews/10_evaluation.md": "e7274b2eaafc12e8dc0f7a34f2b66402d5e64d49fadac68d90843ba96ef98be7",
+        "notes/2026-12-03_systems_evaluation_research.md": "fa13dc439bc60f047f404c93049e0aefbd51615b37e73cebb8b83a280fdfe606"
+      }
+    },
+    {
+      "verdict": "PASS",
+      "reviewed_files_sha256": {
+        "docs/interviews/03_vla_il.md": "b9b39d9d8a202bc51f0ae758760936f14a77980f815a18beeea44e2dd4c34bf9",
+        "docs/interviews/10_evaluation.md": "e8540ff346a8369b1e4ad47ecc9b92e236e46f862f5a308378ff50024f0d8210",
+        "notes/2026-12-03_systems_evaluation_research.md": "86d229b0f88b14d0dfaa5700a5dd9bf77100bfc2754780e1451804d876ec10f3"
+      },
+      "questions_rechecked": 22
+    }
+  ],
+  "final_verification": {
+    "questions_rechecked": 22,
+    "resolved_blocking": [
+      "10/Q03",
+      "10/Q12"
+    ],
+    "resolved_optional": [
+      "03/Q69",
+      "03/Q70",
+      "10/Q05",
+      "10/Q16",
+      "10/Q17"
+    ],
+    "additional_checks": [
+      "Q70将异步动作切换写明为可选工程设计。",
+      "Q14新增一般性防泄漏指南，与正文适用范围一致。",
+      "21道新增题仍标为专题补充·非面经，Q43保留旧频次待核标签。"
+    ],
+    "regressions_found": []
+  }
+}

@@ -2,11 +2,13 @@
 
 > 中文具身智能秋招高频面试题库 · **第三卷**
 > 题源：牛客 / 知乎 / 小红书（教授级 AMA）/ CSDN / GitHub 公开面经
-> **题目统计**：普通问答 68 · 手撕 9 · N 备选 0 · 合计 **77** 个条目。
+> **题目统计**：普通问答 68 · 专题补充 3 · 手撕 9 · N 备选 0 · 合计 **80** 个条目。
 
-**难度分布（全卷，含手撕与 N 备选）**：L1 **24** · L2 **43** · L3 **10**
+**难度分布（全卷，含手撕与 N 备选）**：L1 **24** · L2 **46** · L3 **10**
 
 > 2026-10 维护说明：新增题标“低频实录”，保留具体岗位与来源；旧 🔥 数字沿用历史版本，未重核全部原帖，不代表本季度频次。
+
+**2026-12 专题补充**：修订 Q43 的 System 0／1／2 定义与边界，新增 Q69 至 Q71；3 道新题为非面经学习题，不计频次。仿真基准与评测协议见[卷十 · 具身评测与实验设计](10_evaluation.html)。
 
 **使用方式**：题目默认折叠，点开看答案。建议先按 **L1 → L2 → L3** 顺序刷；同级内按频次从高到低。手机端原生支持。
 
@@ -729,22 +731,22 @@ $$\hat{A}_t^{\text{GAE}(\gamma, \lambda)} = \sum_{l=0}^\infty (\gamma\lambda)^l 
 
 > L2/L3 开放讨论题；二面 / 终面常考。N1/N2/N4 来自顶级 lab 教授小红书 AMA，破例入选。
 
-<details class="qa">
-<summary><span class="lv lv-l3">L3</span> <span class="freq">🔥×6</span> <b>Q43</b> · 双系统（System 1 / System 2）VLA 是什么思路？解决了什么问题？快慢系统怎么协同？</summary>
+<details class="qa" id="q43">
+<summary><span class="lv lv-l2">L2</span> <span class="freq" title="旧版记录 6 次，尚未逐份核对原始面经">历史频次·待核</span> <b>Q43</b> · System 0／1／2 分别是什么？动作策略与底层控制的边界在哪里？</summary>
 
-**答**：源自 Kahneman 双系统理论：S1 直觉快、S2 推理慢。
+**答**：这是一种按职责理解机器人系统的分层方式，具体边界以各方案为准。
 
-**VLA 映射**：
-- **System 1**：小模型（< 1B），**50-100 Hz**，执行 atomic skills。
-- **System 2**：大 VLM（3-10B），**1-5 Hz**，做高层任务分解 / 推理 / 重规划。
+| 层级 | 定义 | 典型输入 → 输出 |
+|---|---|---|
+| System 2，任务推理层 | 理解场景和指令，确定任务目标与步骤 | 指令、场景 → 子目标或语义条件 |
+| System 1，动作策略层 | 结合当前观测，把任务条件变成动作 | 观测、任务条件 → 动作块或关节目标 |
+| System 0，底层控制层 | 跟踪动作目标，处理身体协调与稳定性 | 目标、本体反馈 → 关节或执行器指令 |
 
-**协同**：① S2 → S1 输出语义子目标（"抓杯子"）或 latent goal；② S1 检测异常 / 完成 → trigger S2 重规划；③ S2 在 S1 执行间隙异步推理，streaming 喂给 S1。
+可以记为：**S2 定目标，S1 选动作，S0 管执行**。例如 Helix 02 的 S1 给出全身关节目标，S0 用高频反馈跟踪；S0 是学习控制器，并非 PID 的别名。
 
-**代表**：Figure Helix、GR00T-N1、FiS、Hume。
+**易错**：分层不是统一的行业接口标准，也不按参数量或固定频率定义；VLA 在不同架构中可能覆盖不止一层。
 
-**解决**：单端到端 VLA 无法同时满足"long-horizon planning + high-freq control"——双系统兼顾推理深度 + 控制频率。
-
-**易错**：双系统是**分工 + 异步**，不是集成学习；S1 / S2 是完全不同的模型，频率差 10-50×。
+**核验**：[Helix 02 官方架构](https://www.figure.ai/news/helix-02)、[GR00T N1 原论文](https://arxiv.org/abs/2503.14734)。原有题修订；旧频次未核，未增加面经次数。
 
 </details>
 
@@ -1125,6 +1127,45 @@ $$\hat{A}_t^{\text{GAE}(\gamma, \lambda)} = \sum_{l=0}^\infty (\gamma\lambda)^l 
 
 ---
 
+## §B 分层协作专题补充（3 题）
+
+以下问题围绕 System 0／1／2 的通用协作展开。它们依据技术资料编写，标为专题补充·非面经，不计面经频次。
+
+<details class="qa qa-topic" id="q69">
+<summary><span class="lv lv-l2">L2</span> <span class="freq">专题补充·非面经</span> <b>Q69</b> · 策略调用频率、动作执行频率与底层控制频率有什么区别？</summary>
+
+**答**：策略调用频率是每秒重新运行模型的次数；动作执行频率是每秒向控制器下发多少个动作目标；底层控制频率是利用本体反馈更新执行器指令的速度。一次策略推理可以产生多个动作，因此三者不必相同。频率应按模型延迟、环境变化速度和控制器带宽选，并检查最坏延迟、抖动与观测时效。
+
+**易错**：高频下发旧动作不等于高频感知与决策；S0／1／2 的编号也不自带固定 Hz。
+
+**核验**：[RTC 作者说明](https://www.pi.website/research/real_time_chunking)、[ROS 2 实时系统说明](https://design.ros2.org/articles/realtime_background.html)。
+
+</details>
+
+<details class="qa qa-topic" id="q70">
+<summary><span class="lv lv-l3">L3</span> <span class="freq">专题补充·非面经</span> <b>Q70</b> · 快慢系统异步运行时，怎样处理旧观测、新目标和动作块冲突？</summary>
+
+**答**：可按以下思路设计协作接口：给观测、子目标与动作块记录时间戳、版本和有效期。S1 在 S2 计算期间继续依据新观测执行仍有效的目标；新结果返回后，先检查目标是否过期或已被替代，再在可控边界切换。切换动作块时，核对哪些动作已经执行，哪些已进入执行队列且无法撤回，再接上新动作。目标失效、超时或接触异常时，按硬件和任务预设停止、保持或回退，并反馈给上层。
+
+**易错**：异步不等于把请求并行发出就完成协作；平滑拼接不能保证动作可行，停止或保持也需按场景验证。
+
+**核验**：[Helix 官方架构与训练](https://www.figure.ai/news/helix)、[RTC 作者说明](https://www.pi.website/research/real_time_chunking)、[ROS 2 实时系统说明](https://design.ros2.org/articles/realtime_background.html)。本答为依据异步控制原则整理的工程建议，不代表所引系统逐项采用了上述接口。
+
+</details>
+
+<details class="qa qa-topic" id="q71">
+<summary><span class="lv lv-l2">L2</span> <span class="freq">专题补充·非面经</span> <b>Q71</b> · 分层架构和端到端训练冲突吗？怎样判断是否需要分层？</summary>
+
+**答**：分层描述模块职责，端到端训练描述损失能否跨模块联合优化，两者并不冲突。Helix 和 GR00T N1 都有职责分工，也有联合训练。是否分层取决于语义推理与控制的时延差异、动作接口、数据条件和调试需求。可以比较单体策略与分层方案的成功率、响应延迟、错误恢复和维护成本。
+
+**易错**：不能把分层等同于独立训练，也不能把端到端等同于一个网络直接输出力矩；选型要说明收益与接口代价。
+
+**核验**：[Helix 官方架构与训练](https://www.figure.ai/news/helix)、[GR00T N1 原论文](https://arxiv.org/abs/2503.14734)。
+
+</details>
+
+---
+
 ## §H 手撕代码（9 题）
 
 > IL / VLA 手撕段——与上文"概念+答案"题区分开。本节每题给"考察点 / 实现 / 易错"——附 ≤30 行 Python 实现。
@@ -1436,3 +1477,4 @@ def flow_matching_loss(model, obs, action):
 **易错**：不要把 Flow Matching 说成"预测噪声 $\epsilon$"；这里回归的是速度场。也不要说所有 Flow Matching 都必须用这条直线路径，它只是机器人动作生成里常见、好讲的一种形式。
 
 </details>
+
