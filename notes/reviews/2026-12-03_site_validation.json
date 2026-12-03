@@ -1,0 +1,79 @@
+{
+  "verdict": "PASS",
+  "questions": 485,
+  "python_syntax_checked": 84,
+  "checks": [
+    "counts",
+    "uniform introductions",
+    "answer fields",
+    "unique anchors",
+    "collapsed questions",
+    "generated source hashes",
+    "table columns",
+    "local links",
+    "legacy redirect fragments",
+    "adjacent code duplication"
+  ],
+  "coverage": [
+    {
+      "path": "docs/interviews/01_basics.md",
+      "questions": 58,
+      "sha256": "55bd3d0488bcc8e83ad905fc9717e09c3746c1475bf16f74e7c834c18fa7c36b"
+    },
+    {
+      "path": "docs/interviews/02_rl_algo.md",
+      "questions": 53,
+      "sha256": "cc204b2d48b98e2556dc12a5f1c0a5af96131a2080e12fb4b7210b2f5abf5e42"
+    },
+    {
+      "path": "docs/interviews/03_vla_il.md",
+      "questions": 80,
+      "sha256": "3fc9845067e8ecca4a9492700b963d8c302b02643a0f60d8ebe0fb505fb9a4a8"
+    },
+    {
+      "path": "docs/interviews/04_world_sim.md",
+      "questions": 35,
+      "sha256": "24b13208c9c6e548a0a1d84acc8bb17cf805061eaa62d8a29253470923997ba3"
+    },
+    {
+      "path": "docs/interviews/05_engineering.md",
+      "questions": 65,
+      "sha256": "eccdfa8b6906e4d4a634457b912a73fe101c07c5e29e3343290d5a996eb5284a"
+    },
+    {
+      "path": "docs/interviews/06_legged_control.md",
+      "questions": 58,
+      "sha256": "77c078970a7a26dd64655053d48511f4f8b7484425cb3e2b13253ddac776d995"
+    },
+    {
+      "path": "docs/interviews/07_perception_nav.md",
+      "questions": 70,
+      "sha256": "8d1c82f938072d0cbc6e786787f4d26f1cfe6cb0065f156dd2dd0257d14e8648"
+    },
+    {
+      "path": "docs/interviews/08_coding_systemdesign.md",
+      "questions": 40,
+      "sha256": "4184a79be751642b71ed333fb7cf5669d9b0b698bb0f58166cf618a6ed172c82"
+    },
+    {
+      "path": "docs/interviews/09_benchmarks.md",
+      "questions": 18,
+      "sha256": "cc155626ea82772a4c6078c938d8a071bc8f7c9159a5d924ba1ed5302a9555da"
+    },
+    {
+      "path": "docs/interviews/appendix_agents.md",
+      "questions": 8,
+      "sha256": "0cfcd3d486d107afb1cc2c2de7f6e175251723efe1b29c240f00e4a047b55520"
+    }
+  ],
+  "runtime_checks": {
+    "algorithm_questions": 30,
+    "numpy_control_geometry_navigation_questions": 16,
+    "result": "PASS",
+    "commands": [
+      "python tools/check_algorithm_examples.py",
+      "python tools/check_control_examples.py"
+    ],
+    "limitation": "PyTorch代码完成静态审阅与语法检查，未在本环境执行。"
+  }
+}

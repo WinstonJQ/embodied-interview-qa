@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>具身智能高频面试题库 · Embodied-AI Interview QA Bank</title>
-<meta name="description" content="中文具身智能面试题库 · VLA / IL / RL / 控制 / 感知导航 / 工程系统。十卷覆盖基础面经与近期热门方向，区分历史频次、低频实录和非面经拓展。">
+<title>具身智能面试题库 · Embodied-AI Interview QA Bank</title>
+<meta name="description" content="从真实的公开面经中梳理具身智能的高频考点，并补充相关知识和常见追问。每题附参考答案和易错提醒，方便复习和自测。">
 <style>
 :root {
   --bg: #fdfcf7;
@@ -68,6 +68,7 @@ h1 {
   padding-top: 14px;
   margin: 0;
 }
+.question-count { font-size: 13px; color: var(--ink-muted); margin: 10px 0 0; }
 .tagline strong { color: var(--ink-soft); font-weight: 600; }
 .tagline code {
   font-family: "JetBrains Mono", "SF Mono", "Menlo", monospace;
@@ -223,177 +224,118 @@ footer.foot a:hover { color: var(--primary); border-bottom-color: var(--primary)
 
 <header class="hero">
   <div class="eyebrow">Embodied AI Interview Prep · Open Source · Free</div>
-  <h1>具身智能高频面试题库</h1>
-  <p class="subtitle">秋招复习 · 公开面经实录与标明来源的专题问答</p>
-  <p class="tagline">
-    覆盖具身智能算法岗的 <strong>10 个方向</strong>：通识基础、RL 算法、VLA / 模仿学习、世界模型 / Sim2Real、工程落地、腿足机器人运动控制 / 全身控制 / 遥操作、3D 感知 / SLAM / VLN / 零样本 ObjectNav / Embodied VLM、通用工程 coding 与系统设计，近期热门方向，以及具身评测与实验设计。
-    目录共 <strong>466 道非 N 备选题 + 19 道 N 备选</strong>，合计 485 个条目，含 84 道手撕题；其中 8 道为非面经前沿拓展，21 道为非面经专题补充。
-    旧 🔥 沿用历史记录，本轮未全面重核，不代表本季度频次；新增实录保留原始面经与岗位范围。
-  </p>
+  <h1>具身智能面试题库</h1>
+  
+  <p class="tagline">从真实的公开面经中梳理具身智能的高频考点，并补充相关知识和常见追问。每题附参考答案和易错提醒，方便复习和自测。</p>
+  <p class="question-count">485 道问答，其中包含 84 道手撕题。</p>
 </header>
 
-<section aria-label="本轮更新">
-  <h2>2026-12 · 分层协作与评测专题</h2>
-  <div class="legend">
-    修订 <strong>System 0／1／2</strong> 的定义与边界，新增 <strong>3 道分层协作题</strong>和<strong>18 道评测专题题</strong>。
-    每个 Benchmark 先介绍定义、特点和任务，再讨论协议、复现、统计与真机验证。新题均为<strong>专题补充·非面经</strong>，不计面经频次。
-    <a href="interviews/03_vla_il.html#q43">阅读分层定义 →</a> <a href="interviews/10_evaluation.html">阅读具身评测与实验设计 →</a>
-  </div>
+<section aria-label="最近更新">
+  <h2>News（最近更新）</h2>
+  <p>第三卷补充了 <a href="interviews/03_vla_il.html#q43"><strong>System 0／1／2</strong> 的定义与协作方式</a>；第九卷新增了 <a href="interviews/09_benchmarks.html"><strong>具身智能领域常见 Benchmark</strong></a>，介绍各基准的任务、特点和评测方法。</p>
 </section>
 
 <section>
-  <h2><span class="num">§1</span>十卷目录</h2>
+  <h2>目录</h2>
   <div class="volumes">
-
     <div class="volume-card active">
       <a href="interviews/01_basics.html">
-      <div class="vol-line">
-        <span class="vol-id">VOL · 01</span>
-        <span class="vol-title">通识基础</span>
-        <span class="vol-status s-done">55 题</span>
-      </div>
-      <p class="vol-scope">一面常考的入门概念，覆盖三块基础——深度学习侧的梯度、归一化、Transformer；强化学习侧的 MDP、贝尔曼方程、Q-learning；机器人学侧的坐标变换、雅可比矩阵与控制频率。建议作为知识盲区自查的起点。</p>
+      <div class="vol-line"><span class="vol-id">卷一</span><span class="vol-title">基础知识</span><span class="vol-status s-done">58 题</span></div>
+      <p class="vol-scope">复习深度学习、强化学习和机器人学的基本概念。</p>
       </a>
     </div>
 
     <div class="volume-card active">
       <a href="interviews/02_rl_algo.html">
-      <div class="vol-line">
-        <span class="vol-id">VOL · 02</span>
-        <span class="vol-title">RL 算法</span>
-        <span class="vol-status s-done">50 题</span>
-      </div>
-      <p class="vol-scope">强化学习主流算法的设计取舍与对比——在线策略与值函数方法（PPO、SAC、TD3、DDPG）的设计动机；离线 RL（CQL、IQL 等）对分布外动作高估的处理思路；以及 RLHF、DPO / GRPO 在大模型对齐中的角色。技术深度高于卷一，是二面、三面考察"为什么这么设计"的主要范围。</p>
+      <div class="vol-line"><span class="vol-id">卷二</span><span class="vol-title">强化学习算法</span><span class="vol-status s-done">53 题</span></div>
+      <p class="vol-scope">介绍 PPO、SAC、离线强化学习等算法的原理、区别和使用场景。</p>
       </a>
     </div>
 
     <div class="volume-card active">
       <a href="interviews/03_vla_il.html">
-      <div class="vol-line">
-        <span class="vol-id">VOL · 03</span>
-        <span class="vol-title">VLA / 模仿学习</span>
-        <span class="vol-status s-done">80 题</span>
-      </div>
-      <p class="vol-scope">视觉-语言-动作模型（OpenVLA、RT-2、π 系列、GR00T-N1）的架构与差别；动作生成方式（Diffusion Policy、ACT、Flow Matching）的对比；模仿学习从行为克隆到 DAgger 的演进；另有 System 0／1／2 定义、分层协作、数据链路、时间同步、真机排障与 LoRA / PEFT 等项目追问。可作为 VLA 算法岗的复习入口，具体考察依岗位与项目而定。</p>
+      <div class="vol-line"><span class="vol-id">卷三</span><span class="vol-title">VLA 与模仿学习</span><span class="vol-status s-done">80 题</span></div>
+      <p class="vol-scope">从行为克隆到 VLA，整理动作生成、快慢系统，以及训练和真机部署中的常见问题。</p>
       </a>
     </div>
 
     <div class="volume-card active">
       <a href="interviews/04_world_sim.html">
-      <div class="vol-line">
-        <span class="vol-id">VOL · 04</span>
-        <span class="vol-title">世界模型 / Sim2Real</span>
-        <span class="vol-status s-done">31 题</span>
-      </div>
-      <p class="vol-scope">覆盖两类紧密相关的命题——世界模型（Dreamer 系列、TD-MPC2、V-JEPA 2）的设计思路及其在策略学习中的角色；以及仿真到真机的迁移路径，包括域随机化、教师-学生蒸馏，以及 Isaac Lab、MuJoCo、Genesis 等仿真平台的取舍。近两年人形与四足公司面试的重点方向。</p>
+      <div class="vol-line"><span class="vol-id">卷四</span><span class="vol-title">世界模型与仿真迁移</span><span class="vol-status s-done">35 题</span></div>
+      <p class="vol-scope">介绍世界模型如何帮助机器人学习，以及仿真与真机之间的差异该怎样处理。</p>
       </a>
     </div>
 
     <div class="volume-card active">
       <a href="interviews/05_engineering.html">
-      <div class="vol-line">
-        <span class="vol-id">VOL · 05</span>
-        <span class="vol-title">工程落地</span>
-        <span class="vol-status s-done">62 题</span>
-      </div>
-      <p class="vol-scope">VLA 实时推理部署、分布式训练、teleop 数据采集与开放系统设计。本轮增补 Agent / Harness 平台岗实录，以及训练续跑、机械臂停机与相机丢帧排障。</p>
+      <div class="vol-line"><span class="vol-id">卷五</span><span class="vol-title">工程实践</span><span class="vol-status s-done">65 题</span></div>
+      <p class="vol-scope">整理推理部署、多卡训练、数据采集和机器人运行故障的排查方法。</p>
       </a>
     </div>
 
     <div class="volume-card active">
       <a href="interviews/06_legged_control.html">
-      <div class="vol-line">
-        <span class="vol-id">VOL · 06</span>
-        <span class="vol-title">腿足机器人控制 / 全身控制 / 遥操作</span>
-        <span class="vol-status s-done">55 题</span>
-      </div>
-      <p class="vol-scope">人形与四足机器人运动控制的核心面——底层是浮动基座动力学、Convex MPC 与全身控制（WBC / TSID）等经典最优控制框架；中间层是 RL-based locomotion 的主流策略（Walk These Ways、ASAP 等）；上层是 Apple Vision Pro 遥操作链路与 sim-to-real 迁移路径。人形与四足公司（宇树、智元、Figure、1X 等）的核心考察范围。</p>
+      <div class="vol-line"><span class="vol-id">卷六</span><span class="vol-title">运动控制与遥操作</span><span class="vol-status s-done">58 题</span></div>
+      <p class="vol-scope">介绍人形和四足机器人的运动控制、全身协调与遥操作。</p>
       </a>
     </div>
 
     <div class="volume-card active">
       <a href="interviews/07_perception_nav.html">
-      <div class="vol-line">
-        <span class="vol-id">VOL · 07</span>
-        <span class="vol-title">3D 感知 / SLAM / VLN / 零样本 ObjectNav / Embodied VLM</span>
-        <span class="vol-status s-done">67 题</span>
-      </div>
-      <p class="vol-scope">具身导航与感知方向的算法岗核心面——底层覆盖 3D 表示（点云 / 深度估计 / NeRF / 3DGS）与 SLAM 状态估计（ORB-SLAM3、VINS-Fusion、因子图）；上层延伸到语言条件下的导航与交互——指令跟随的 VLN、零样本 ObjectNav，以及 CLIP / SAM 等视觉基础模型在具身场景中的接入方式。VLN / 导航研究方向的算法岗专用。</p>
+      <div class="vol-line"><span class="vol-id">卷七</span><span class="vol-title">感知、定位与导航</span><span class="vol-status s-done">70 题</span></div>
+      <p class="vol-scope">复习三维感知、定位建图和视觉语言导航，理解机器人如何定位和寻找目标。</p>
       </a>
     </div>
 
     <div class="volume-card active">
       <a href="interviews/08_coding_systemdesign.html">
-      <div class="vol-line">
-        <span class="vol-id">VOL · 08</span>
-        <span class="vol-title">通用工程：LeetCode 高频 + 系统设计</span>
-        <span class="vol-status s-done">40 题</span>
-      </div>
-      <p class="vol-scope">通用工程复习卷，覆盖 coding 与 system design——30 道 LeetCode 题（链表、滑动窗口、动态规划、LRU 等）、ML 系统设计（VLA 训练 / 推理服务、RLHF 数据 pipeline）、机器人系统设计（perception-planning-control 全栈、多传感器融合、双臂 ROS 2 架构）。具体题源与岗位适用范围须分别判断。</p>
+      <div class="vol-line"><span class="vol-id">卷八</span><span class="vol-title">代码题与系统设计</span><span class="vol-status s-done">40 题</span></div>
+      <p class="vol-scope">收录常见算法代码题，以及训练流程、推理服务和机器人系统的设计题。</p>
       </a>
     </div>
 
     <div class="volume-card active">
-      <a href="interviews/09_frontier.html">
-      <div class="vol-line">
-        <span class="vol-id">VOL · 09</span>
-        <span class="vol-title">🔥 近期热门方向与前沿题目</span>
-        <span class="vol-status s-done">8 题</span>
-      </div>
-      <p class="vol-scope">集中整理 2026 年 8—10 月关注的 Jev / RoboJEV、Astra 控制机械臂与 VLA 协作、具身 Agent / Harness、RSI 等方向。依据原论文、作者代码与官方文档编写，全部标注“前沿拓展·非面经”；火苗表示近期关注主题，不代表企业面试频次。</p>
+      <a href="interviews/09_benchmarks.html">
+      <div class="vol-line"><span class="vol-id">卷九</span><span class="vol-title">具身智能领域常见 Benchmark</span><span class="vol-status s-done">18 题</span></div>
+      <p class="vol-scope">介绍 LIBERO、RoboTwin 等常见 Benchmark 的任务和特点，以及如何选择基准、比较评测结果和排查复现问题。</p>
       </a>
     </div>
+  </div>
+</section>
 
-
+<section>
+  <h2>附录</h2>
+  <div class="volumes">
     <div class="volume-card active">
-      <a href="interviews/10_evaluation.html">
-      <div class="vol-line">
-        <span class="vol-id">VOL · 10</span>
-        <span class="vol-title">具身评测与实验设计</span>
-        <span class="vol-status s-done">18 题</span>
-      </div>
-      <p class="vol-scope">先认识 LIBERO、LIBERO-Plus、RoboTwin 2.0、SimplerEnv、RoboCasa365 与 BEHAVIOR-1K 的定义和任务，再复习评测协议、公平比较、复现排障、成功率统计、泛化、实时性与真机验证。全部为专题补充·非面经，适合准备项目与实验追问。</p>
+      <a href="interviews/appendix_agents.html">
+      <div class="vol-line"><span class="vol-id">附录</span><span class="vol-title">大模型控制机器人与具身 Agent</span><span class="vol-status s-done">8 题</span></div>
+      <p class="vol-scope">讨论大模型如何控制机器人，以及具身 Agent、Harness 和 RSI 的相关方法。</p>
       </a>
     </div>
-
   </div>
 </section>
 
-<section>
-  <h2><span class="num">§2</span>标签速查</h2>
-  <div class="legend">
-    <div class="legend-line"><span class="lv lv-l1">L1</span> 必会 · 一面常考 · 基础概念题</div>
-    <div class="legend-line"><span class="lv lv-l2">L2</span> 进阶 · 二面常考 · 技术深度题</div>
-    <div class="legend-line"><span class="lv lv-l3">L3</span> 顶级 lab · 开放 / 系统设计 / 前沿判断</div>
-    <div class="legend-line" style="margin-top: 10px;"><span class="freq">🔥×12</span> 历史版本记录的同义题合并次数；本轮未全面重核，不代表本季度频次</div>
-    <div class="legend-line"><span class="freq">低频实录·1源</span> 本轮找到一份独立经历，不足以称高频；同一候选人同公司多轮只计一份</div>
-    <div class="legend-line">🔥 近期热门方向：卷九标题中的火苗表示近期关注主题，不是面经次数或热度排名</div>
-    <div class="legend-line"><span class="freq">前沿拓展·非面经</span> 依据原论文或官方文档整理的 F 编号学习题；零面经频次，不表示企业问过</div>
-    <div class="legend-line"><span class="freq">专题补充·非面经</span> 依据技术资料整理的通用架构与实验问答；不计面经次数</div>
-    <div class="legend-line"><span class="freq">补充 / N</span> 沿用的补充题或备选题；目录题数并非高频题数量</div>
-  </div>
-</section>
+
 
 <section>
-  <h2><span class="num">§3</span>使用方式</h2>
+  <h2>使用方式</h2>
   <div class="howto">
     <ol>
-      <li>每卷 HTML 默认 <strong>全部折叠</strong>——只看题目；点击题目展开答案。</li>
-      <li>手机端原生支持折叠（HTML5 <code>&lt;details&gt;</code>，零 JS），公交地铁也能刷。</li>
-      <li>建议按 <strong>L1 → L2 → L3</strong> 的顺序刷；同等级内按频次从高到低。</li>
-      <li>答案 ≤350 字，便于背诵；超长的拆"答 / 关键对比 / 易错"三段。</li>
+      <li>按你准备的方向选卷，点击题目展开答案。</li>
+      <li>先试着自己回答，再对照答案和易错提醒。</li>
+      <li>代码题动手写一遍，系统设计题结合自己的项目练习。</li>
     </ol>
   </div>
 </section>
 
 <footer class="foot">
   <p>
-    Source: <a href="https://github.com/WinstonJQ/embodied-interview-qa">github.com/WinstonJQ/embodied-interview-qa</a> ·
-    License: MIT ·
-    渲染脚本由 <a href="https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep">ARIS</a> 提供。
+    仓库： <a href="https://github.com/WinstonJQ/embodied-interview-qa">github.com/WinstonJQ/embodied-interview-qa</a> ·
+    许可： MIT ·
+    页面渲染参考 <a href="https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep">ARIS</a> 提供。
   </p>
   <p>
-    题目附有来源与适用范围。如发现错误，欢迎提交 issue 或 PR。
+    有公开题源或参考资料的题目，会在答案下方列出链接。如发现错误，欢迎提交 issue 或 PR。
   </p>
 </footer>
 

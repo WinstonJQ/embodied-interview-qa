@@ -1,0 +1,75 @@
+{
+  "approved_scope": "统一首页与全部分卷文案，九卷正文与附录，逐题审核逻辑、语言、格式及排版",
+  "pages": [
+    {
+      "slug": "01_basics",
+      "label": "卷一",
+      "title": "基础知识",
+      "intro": "复习深度学习、强化学习和机器人学的基本概念。",
+      "count": 58
+    },
+    {
+      "slug": "02_rl_algo",
+      "label": "卷二",
+      "title": "强化学习算法",
+      "intro": "介绍 PPO、SAC、离线强化学习等算法的原理、区别和使用场景。",
+      "count": 53
+    },
+    {
+      "slug": "03_vla_il",
+      "label": "卷三",
+      "title": "VLA 与模仿学习",
+      "intro": "从行为克隆到 VLA，整理动作生成、快慢系统，以及训练和真机部署中的常见问题。",
+      "count": 80
+    },
+    {
+      "slug": "04_world_sim",
+      "label": "卷四",
+      "title": "世界模型与仿真迁移",
+      "intro": "介绍世界模型如何帮助机器人学习，以及仿真与真机之间的差异该怎样处理。",
+      "count": 35
+    },
+    {
+      "slug": "05_engineering",
+      "label": "卷五",
+      "title": "工程实践",
+      "intro": "整理推理部署、多卡训练、数据采集和机器人运行故障的排查方法。",
+      "count": 65
+    },
+    {
+      "slug": "06_legged_control",
+      "label": "卷六",
+      "title": "运动控制与遥操作",
+      "intro": "介绍人形和四足机器人的运动控制、全身协调与遥操作。",
+      "count": 58
+    },
+    {
+      "slug": "07_perception_nav",
+      "label": "卷七",
+      "title": "感知、定位与导航",
+      "intro": "复习三维感知、定位建图和视觉语言导航，理解机器人如何定位和寻找目标。",
+      "count": 70
+    },
+    {
+      "slug": "08_coding_systemdesign",
+      "label": "卷八",
+      "title": "代码题与系统设计",
+      "intro": "收录常见算法代码题，以及训练流程、推理服务和机器人系统的设计题。",
+      "count": 40
+    },
+    {
+      "slug": "09_benchmarks",
+      "label": "卷九",
+      "title": "具身智能领域常见 Benchmark",
+      "intro": "介绍 LIBERO、RoboTwin 等常见 Benchmark 的任务和特点，以及如何选择基准、比较评测结果和排查复现问题。",
+      "count": 18
+    },
+    {
+      "slug": "appendix_agents",
+      "label": "附录",
+      "title": "大模型控制机器人与具身 Agent",
+      "intro": "讨论大模型如何控制机器人，以及具身 Agent、Harness 和 RSI 的相关方法。",
+      "count": 8
+    }
+  ]
+}

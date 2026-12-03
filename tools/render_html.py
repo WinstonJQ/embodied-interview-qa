@@ -478,7 +478,7 @@ def render_table(header: str, divider: str, rows: list[str]) -> str:
             return f' style="text-align:{align[idx]}"'
         return ""
 
-    out: list[str] = ["<table>", "<thead><tr>"]
+    out: list[str] = ['<div class="table-scroll">', "<table>", "<thead><tr>"]
     for idx, cell in enumerate(header_cells):
         out.append(f"<th{cell_attr(idx)}>{render_inline(cell)}</th>")
     out.append("</tr></thead>")
@@ -488,7 +488,7 @@ def render_table(header: str, divider: str, rows: list[str]) -> str:
         for idx, cell in enumerate(split_row(row)):
             out.append(f"<td{cell_attr(idx)}>{render_inline(cell)}</td>")
         out.append("</tr>")
-    out.append("</tbody></table>")
+    out.append("</tbody></table></div>")
     return "".join(out)
 
 
@@ -862,7 +862,7 @@ def main(argv: list[str] | None = None) -> int:
     template_str = load_template(args.template)
 
     toc_html = render_toc(toc) if not args.no_toc else ""
-    toc_label = "Contents" if not args.no_toc else ""
+    toc_label = "目录" if not args.no_toc else ""
     if args.no_toc:
         # Hide TOC entirely by emitting an empty <nav> (template has <nav>, we'd
         # rather just leave structure intact; CSS won't visually break).
@@ -884,6 +884,7 @@ def main(argv: list[str] | None = None) -> int:
         "EYEBROW_BLOCK": eyebrow_block,
         "BYLINE_BLOCK": byline_block,
         "SOURCE_PATH": html_lib.escape(display_source_path),
+        "SOURCE_LINK": html_lib.escape(input_path.name, quote=True),
         "SOURCE_SHA256": source_hash,
         "SOURCE_SHA256_SHORT": source_hash[:12],
         "GENERATED_AT": generated_at,
@@ -912,3 +913,4 @@ def main(argv: list[str] | None = None) -> int:
 
 if __name__ == "__main__":
     sys.exit(main())
+

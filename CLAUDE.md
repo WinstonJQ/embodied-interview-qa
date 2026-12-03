@@ -1,4 +1,4 @@
-# CLAUDE.md — 具身智能高频面试题库 项目工作指令
+# CLAUDE.md · 具身智能面试题库项目说明
 
 > 当 Claude Code 在本仓库（`embodied-interview-qa`）目录启动时自动加载此文件。
 > 用户输入"做卷 X / 做 XXX 卷 / 继续下一卷"时，按本文件的工作流执行。
@@ -15,6 +15,8 @@
 - 跨模型审查（执行者 ≠ 审查者，fresh thread）后发布
 
 旧的 cheat sheet 模式（pi_series / rl_foundations / ppo_sac）已 **彻底废弃**，相关文件已 git rm。不要互链、不要复用其内容。
+
+本仓库现按九卷正文和一个附录组织。首页与分卷开头只保留简明介绍、题量和导航；不要重新加入大段维护口径。常见 Benchmark 位于 `09_benchmarks`，大模型控制机器人与具身 Agent 位于 `appendix_agents`。旧 `09_frontier` 与 `10_evaluation` 页面只作迁移入口。
 
 ## 1. 用户偏好（HARD RULES — 不可违反）
 
@@ -52,14 +54,16 @@ Phase 7  → 报告发布 URL + 题数 + 审查轮数
 
 | 卷 | slug | 主题 | 状态 |
 |---|---|---|---|
-| 一 | basics | 通识基础（DL / RL 基础 / 机器人学） **+ §H 手撕** | 已完成 |
-| 二 | rl_algo | RL 算法（PPO / SAC / Offline RL） **+ §H 手撕** | 已完成 |
-| 三 | vla_il | VLA / 模仿学习（OpenVLA / π / Diffusion Policy / BC） **+ §H 手撕** | 已完成 |
-| 四 | world_sim | 世界模型 / Sim2Real | 已完成 |
-| 五 | engineering | 工程落地 / 系统设计 / 开放题 **+ §H 手撕** | 已完成 |
-| 六 | legged_control | 腿足控制 / WBC / 遥操作 **+ §H 手撕** | 已完成 |
-| 七 | perception_nav | 3D 感知 / SLAM / VLN / ObjectNav / Embodied VLM **+ §H 手撕** | 已完成 |
-| 八 | coding_systemdesign | 通用工程：LeetCode 高频 + 系统设计 | 已完成 |
+| 卷一 | basics | 基础知识 | 已完成 |
+| 卷二 | rl_algo | 强化学习算法 | 已完成 |
+| 卷三 | vla_il | VLA 与模仿学习 | 已完成 |
+| 卷四 | world_sim | 世界模型与仿真迁移 | 已完成 |
+| 卷五 | engineering | 工程实践 | 已完成 |
+| 卷六 | legged_control | 运动控制与遥操作 | 已完成 |
+| 卷七 | perception_nav | 感知、定位与导航 | 已完成 |
+| 卷八 | coding_systemdesign | 代码题与系统设计 | 已完成 |
+| 卷九 | benchmarks | 具身智能领域常见 Benchmark | 已完成 |
+| 附录 | appendix_agents | 大模型控制机器人与具身 Agent | 已完成 |
 
 题量灵活：调研出多少进卷由频次决定，不强求 50。
 
@@ -392,3 +396,4 @@ CLAUDE.md §7 的 codex prompt 在审查含 `qa-handcoding` 题的文件时，**
 - ❌ 代码实现 / bug 修复 / 重构——这是「写作 + 审查」流程，不是「TDD + 调试」流程（那些走 `superpowers:test-driven-development` / `superpowers:systematic-debugging`）
 - ❌ 没有「累积型 artifact」的项目——本流程价值在「artifact 跨次复用 + 审计可回溯」，一次性产出用不上
 - ❌ 内容高度依赖**实时数据**（如股价 / 实时新闻）——跨模型审查窗口期内信息会过期
+

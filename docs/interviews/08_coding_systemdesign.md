@@ -1,29 +1,19 @@
-# 卷八 · 通用工程：LeetCode 高频 + 系统设计 · 高频面试题
+# 卷八 · 代码题与系统设计
 
-> 中文具身智能秋招高频面试题库 · **第八卷**
-> 题源：CodeTop / 牛客面经汇总 / 一亩三分地 / 知乎秋招手撕合集 / GitHub LeetcodeTop · 系统设计来源见各题
-> **题目统计**：普通问答 10 · 手撕 30 · N 备选 0 · 合计 **40** 个条目。
+收录常见算法代码题，以及训练流程、推理服务和机器人系统的设计题。
 
-**难度分布（全卷，含手撕与 N 备选）**：L1 **8** · L2 **19** · L3 **13**
+共 40 道问答，其中 30 道手撕题。
 
-> 2026-10 维护说明：新增题标“低频实录”，保留具体岗位与来源；旧 🔥 数字沿用历史版本，未重核全部原帖，不代表本季度频次。
-
-**使用方式**：题目默认折叠，点开看答案。LeetCode 段（§1）按高频从高到低排，给出**考察点 / 关键实现 / 易错**，代码按手撕题规则保持简短；系统设计段（§2-§3）给"答 / 易错"两段，覆盖架构权衡。手机端原生支持。
-
-**与其他卷的关系**：本卷收纳"通用工程能力"题——LeetCode 不挑公司，ML 与机器人系统设计偏架构权衡，与卷一到卷七的"主题知识"正交。**适合岗位**：所有具身 / 自动驾驶 / VLA 算法岗的一面 coding 与 senior 面 system design 阶段。
-
-**说明**：§1 LeetCode 段题号用 `Q01-Q30`，class 为 `qa qa-handcoding`（与各卷 §H 同款）；§2/§3 系统设计段 `Q31-Q40`，class 为 `qa`（视觉上区分两种）。
+[返回主册](../index.html)
 
 ---
 
-## §1 LeetCode 高频 30 题（按频次排序）
+## 算法代码题
 
-> 来源：CodeTop（字节 / 阿里 / 腾讯 / 美团 / 拼多多等头部互联网 + 自动驾驶车企的近 1 年面经合并统计）。具身 / 自动驾驶岗 coding 一面与互联网算法岗高度重叠。每题给"考察点 / 实现 / 易错"，附 ≤30 行纯 Python（不用 PyTorch）。
-
-<details class="qa qa-handcoding">
+<details class="qa qa-handcoding" id="q01">
 <summary><span class="lv lv-l2">L2</span> <span class="freq">🔥×30</span> <b>Q01</b> · LC3 无重复字符的最长子串</summary>
 
-**考察点**：滑动窗口；哈希记字符最后一次位置；左指针只能右移（用 max 防回退）。
+**考察点**：维护一个没有重复字符的窗口。记下每个字符最后出现的位置；遇到窗口内的重复字符时，把左边界移到旧位置的下一格。
 
 **实现**：
 
@@ -40,14 +30,14 @@ def length_of_longest_substring(s):
     return ans
 ```
 
-**易错**：忘 `max` 致 `l` 回退；用 set 删旧元素逻辑复杂；用 `l = last[c]+1` 不判区间漏过窗口外旧位置。
+**易错**：例如处理 abba 的最后一个 a 时，上一次的 a 已在窗口外。此时左边界要留在原处，否则会把重复的 b 算进去。
 
 </details>
 
-<details class="qa qa-handcoding">
+<details class="qa qa-handcoding" id="q02">
 <summary><span class="lv lv-l1">L1</span> <span class="freq">🔥×25</span> <b>Q02</b> · LC206 反转链表</summary>
 
-**考察点**：三指针迭代 O(1) 空间；递归 O(n) 栈空间；断尾防成环。
+**考察点**：迭代反转时，同时记住前一个、当前和下一个节点，只需常数额外空间。递归写法更短，但调用栈最长有 n 层。
 
 **实现**：
 
@@ -73,10 +63,10 @@ def reverse_recursive(head):
 
 </details>
 
-<details class="qa qa-handcoding">
+<details class="qa qa-handcoding" id="q03">
 <summary><span class="lv lv-l2">L2</span> <span class="freq">🔥×20</span> <b>Q03</b> · LC15 三数之和</summary>
 
-**考察点**：排序 + 双指针；三处去重（i / l / r）；命中后双指针必须同时移动。
+**考察点**：先排序，依次固定第一个数，再用一左一右两个指针找另外两个数。每次找到一组解，都要跳过相同的取值。
 
 **实现**：
 
@@ -97,7 +87,7 @@ def three_sum(nums):
                 # ②③ l/r 同时去重
                 while l < r and nums[l] == nums[l + 1]: l += 1
                 while l < r and nums[r] == nums[r - 1]: r -= 1
-                l += 1; r -= 1          # 必须同步移动，否则死循环
+                l += 1; r -= 1          # 此处两侧都向内移动，跳过已记录的组合
             elif s < 0:
                 l += 1
             else:
@@ -105,14 +95,14 @@ def three_sum(nums):
     return res
 ```
 
-**易错**：忘排序；只对 `i` 去重；命中后只动一侧指针致死循环；漏 `nums[i]>0` 早停。
+**易错**：忘排序；只对 `i` 去重；命中后要跳过重复值；只移动一侧也能推进，但去重逻辑必须与之配套；当首数大于零时可以提前结束，这一步只影响效率。
 
 </details>
 
-<details class="qa qa-handcoding">
+<details class="qa qa-handcoding" id="q04">
 <summary><span class="lv lv-l2">L2</span> <span class="freq">🔥×18</span> <b>Q04</b> · LC146 LRU 缓存机制</summary>
 
-**考察点**：哈希 + 双向链表 → get/put 都 O(1)；Python `OrderedDict.move_to_end` 一行解决。
+**考察点**：哈希表用来按键查找节点，双向链表用来维护访问顺序。每次读写都把节点移到最近访问的一端，满了就删除另一端的节点。
 
 **实现**：
 
@@ -143,10 +133,10 @@ class LRUCache:
 
 </details>
 
-<details class="qa qa-handcoding">
+<details class="qa qa-handcoding" id="q05">
 <summary><span class="lv lv-l2">L2</span> <span class="freq">🔥×15</span> <b>Q05</b> · LC215 数组中第 K 个最大元素</summary>
 
-**考察点**：小顶堆 O(n log K) vs 快选 O(n) 期望；快选必须随机 pivot 防排序数据退化。
+**考察点**：小顶堆 O(n log K) vs 快选 O(n) 期望；随机选主元可以避免有序输入固定选端点的退化；本实现对大量相等元素仍可能需要平方时间，三路划分可一次跳过相等段。
 
 **实现**：
 
@@ -190,10 +180,10 @@ def kth_largest_quickselect(nums, k):
 
 </details>
 
-<details class="qa qa-handcoding">
+<details class="qa qa-handcoding" id="q06">
 <summary><span class="lv lv-l1">L1</span> <span class="freq">🔥×14</span> <b>Q06</b> · LC53 最大子序和</summary>
 
-**考察点**：Kadane 算法 O(n)/O(1)；`dp[i]` 定义是"以 i 结尾"而非"前 i 项最大"。
+**考察点**：每走到一个新元素，就决定是接在上一段末尾，还是从这里重新开始。状态表示以当前位置结尾的最大连续子数组和。
 
 **实现**：
 
@@ -201,7 +191,8 @@ def kth_largest_quickselect(nums, k):
 def max_subarray(nums):
     # cur 必须初始化为 nums[0]，不是 0：全负数组时 0 会错
     cur = ans = nums[0]
-    for x in nums[1:]:
+    for i in range(1, len(nums)):
+        x = nums[i]
         # 在线扩展 vs 重启：max(x, cur+x)
         # 等价于 "以 x 结尾的最大子段和"
         cur = max(x, cur + x)
@@ -209,11 +200,11 @@ def max_subarray(nums):
     return ans
 ```
 
-**易错**：`cur=0` 在全负数组上返回 0（应 `nums[0]`）；定义记成"前 i 项最大"丢失子串约束；遍历从 0 而非 1 致重复计入 nums[0]。
+**易错**：`cur=0` 在全负数组上返回 0（应 `nums[0]`）；定义记成前 i 项最大丢失子串约束；遍历从 0 而非 1 致重复计入 nums[0]。
 
 </details>
 
-<details class="qa qa-handcoding">
+<details class="qa qa-handcoding" id="q07">
 <summary><span class="lv lv-l3">L3</span> <span class="freq">🔥×12</span> <b>Q07</b> · LC25 K 个一组翻转链表</summary>
 
 **考察点**：dummy 哨兵；不足 K 个保持原序；接回时四个边界指针更新。
@@ -247,11 +238,11 @@ def reverse_k_group(head, k):
         pre = new_tail                   # pre 推进到本组末尾
 ```
 
-**易错**：不足 K 个反了（应保留原序）；`pre` 未更新致后续段错位；递归写法 O(n/K) 栈深大输入炸。
+**易错**：先数够 K 个节点再反转，不足一组的尾段要保持原序。接回链表后，下一组应从刚处理完的组尾继续。
 
 </details>
 
-<details class="qa qa-handcoding">
+<details class="qa qa-handcoding" id="q08">
 <summary><span class="lv lv-l1">L1</span> <span class="freq">🔥×12</span> <b>Q08</b> · LC121 买卖股票的最佳时机</summary>
 
 **考察点**：一次买卖；一趟扫维护历史最低 + 最大差；变体（多次买卖 / 含冷冻 / 含费）走状态机 DP。
@@ -270,11 +261,11 @@ def max_profit(prices):
     return ans
 ```
 
-**易错**：把题目当多次买卖；先更新 `min_price` 再算差致同日买卖；DP 写成 O(n²) 双重循环；空数组未判返回错。
+**易错**：把题目当多次买卖；若只返回最大利润且允许不交易，先更新最低价最多引入零利润候选，不影响答案；DP 写成 O(n²) 双重循环；空数组未判返回错。
 
 </details>
 
-<details class="qa qa-handcoding">
+<details class="qa qa-handcoding" id="q09">
 <summary><span class="lv lv-l3">L3</span> <span class="freq">🔥×11</span> <b>Q09</b> · LC42 接雨水</summary>
 
 **考察点**：双指针 O(n)/O(1) 最优；挪当前两端柱中较短的那侧（短板锁定本列水位）。
@@ -305,10 +296,10 @@ def trap(height):
 
 </details>
 
-<details class="qa qa-handcoding">
+<details class="qa qa-handcoding" id="q10">
 <summary><span class="lv lv-l2">L2</span> <span class="freq">🔥×11</span> <b>Q10</b> · LC102 二叉树层序遍历</summary>
 
-**考察点**：BFS 按层分组的关键 = 内层用 `n=len(q)` 固定本层数量。
+**考察点**：每轮开始先记下队列中已有多少个节点，再恰好取出这么多个。遍历中新增的是下一层节点，应留到下一轮。
 
 **实现**：
 
@@ -335,7 +326,7 @@ def level_order(root):
 
 </details>
 
-<details class="qa qa-handcoding">
+<details class="qa qa-handcoding" id="q11">
 <summary><span class="lv lv-l1">L1</span> <span class="freq">🔥×10</span> <b>Q11</b> · LC1 两数之和</summary>
 
 **考察点**：一趟哈希；边查边插防自配对；返回下标非数值。
@@ -353,11 +344,11 @@ def two_sum(nums, target):
     return []                # 题目通常保证有解
 ```
 
-**易错**：预先全塞哈希再查致 `[i,i]` 自配对；返回值是下标但返回了数值；用排序+双指针失下标信息。
+**易错**：先查已经遍历过的数，再记录当前数，才能避免把同一个下标用两次。题目要求返回下标，排序时要保留原始位置。
 
 </details>
 
-<details class="qa qa-handcoding">
+<details class="qa qa-handcoding" id="q12">
 <summary><span class="lv lv-l2">L2</span> <span class="freq">🔥×10</span> <b>Q12</b> · LC200 岛屿数量</summary>
 
 **考察点**：网格连通分量；DFS/BFS 任选；原地改 `'0'` 替代 visited 节省空间。
@@ -387,14 +378,14 @@ def num_islands(grid):
     return count
 ```
 
-**易错**：递归无终止条件爆栈；八邻居（题目是四邻居）；不允许改原数组时漏 visited 数组；DFS 大网格用 BFS 更安全。
+**易错**：递归无终止条件爆栈；八邻居（题目是四邻居）；不允许改原数组时漏 visited 数组；即使终止条件正确，长连通块也可能超过 Python 递归深度；提交时用显式栈或队列遍历。
 
 </details>
 
-<details class="qa qa-handcoding">
+<details class="qa qa-handcoding" id="q13">
 <summary><span class="lv lv-l1">L1</span> <span class="freq">🔥×9</span> <b>Q13</b> · LC141 环形链表</summary>
 
-**考察点**：Floyd 快慢指针；fast 每步走 2、slow 走 1，有环必相遇。
+**考察点**：快指针每次走两步，慢指针走一步。有环时两者终会相遇；没有环时快指针会先到链表末尾。
 
 **实现**：
 
@@ -428,10 +419,10 @@ def find_cycle_entry(head):
 
 </details>
 
-<details class="qa qa-handcoding">
+<details class="qa qa-handcoding" id="q14">
 <summary><span class="lv lv-l2">L2</span> <span class="freq">🔥×8</span> <b>Q14</b> · LC560 和为 K 的子数组</summary>
 
-**考察点**：前缀和差 `s_i - s_j = k`；含负数滑窗不单调必用哈希；`cnt[0]=1` 表空前缀。
+**考察点**：若当前前缀和为 s，此前每出现一次 s 减 k，就有一个以当前位置结尾、和为 k 的子数组。先记录一次空前缀，才能统计从数组开头起的解。
 
 **实现**：
 
@@ -445,7 +436,7 @@ def subarray_sum(nums, k):
     s = ans = 0
     for x in nums:
         s += x
-        # 先查再插：避免 [i,i] 自配对（含 0 元素时）
+        # 先查再插：避免 k=0 时把当前前缀和自身配对，误计空子数组
         ans += cnt[s - k]
         cnt[s] += 1
     return ans
@@ -455,10 +446,10 @@ def subarray_sum(nums, k):
 
 </details>
 
-<details class="qa qa-handcoding">
+<details class="qa qa-handcoding" id="q15">
 <summary><span class="lv lv-l2">L2</span> <span class="freq">🔥×8</span> <b>Q15</b> · LC236 二叉树最近公共祖先</summary>
 
-**考察点**：递归后序；返回值语义 = "子树里找到 p 或 q 的那个节点"，左右都非空 = 分居两侧 → 当前是 LCA。
+**考察点**：递归后序；子树仅含一个目标时返回该节点，两个都含时返回最近公共祖先，都没有时返回空。若左右子树各找到一个目标，当前节点就是答案。
 
 **实现**：
 
@@ -476,11 +467,11 @@ def lowest_common_ancestor(root, p, q):
     return left if left else right
 ```
 
-**易错**：返回值用 bool 而非节点丢信息；BST 题（LC235）可用大小关系 O(log n)，普通树不行；漏 `root==p or root==q` 早返回。
+**易错**：返回值用 bool 而非节点丢信息；BST 题（LC235）可用大小关系沿一条路径查找，耗时 O(h)，树平衡时为 O(log n)，普通树不行；漏 `root==p or root==q` 早返回。
 
 </details>
 
-<details class="qa qa-handcoding">
+<details class="qa qa-handcoding" id="q16">
 <summary><span class="lv lv-l1">L1</span> <span class="freq">🔥×8</span> <b>Q16</b> · LC20 有效的括号</summary>
 
 **考察点**：栈匹配；用 dict 存右→左配对；结束栈空才合法。
@@ -502,14 +493,14 @@ def is_valid(s):
     return not stack                    # 结束时必须栈空
 ```
 
-**易错**：栈空时直接 `stack[-1]` 致 IndexError；只判最终栈空但中间错配漏；用计数器无法区分 `()[]` 与 `(]` 的合法性。
+**易错**：遇到右括号先检查栈是否为空，再核对括号类型。仅分别计数无法判断嵌套顺序，例如 ([)] 中每类括号数量都相等，但匹配错误。
 
 </details>
 
-<details class="qa qa-handcoding">
+<details class="qa qa-handcoding" id="q17">
 <summary><span class="lv lv-l3">L3</span> <span class="freq">🔥×8</span> <b>Q17</b> · LC239 滑动窗口最大值</summary>
 
-**考察点**：单调递减队列；队中存**下标**才能判窗口边界；摊还 O(n)。
+**考察点**：单调递减队列；存下标便于判断元素是否过期。每个下标最多入队、出队各一次，总时间为 O(n)。
 
 **实现**：
 
@@ -533,14 +524,14 @@ def max_sliding_window(nums, k):
     return res
 ```
 
-**易错**：deque 存值而非下标 → 无法判窗口边界；窗口左端 `i-k+1` 算错；首次取答案的边界条件 `i>=k-1` 写成 `i>=k`。
+**易错**：本实现按下标判过期；存值也可行，但须保留重复值，并在出窗值等于队首时弹出一个；窗口左端 `i-k+1` 算错；首次取答案的边界条件 `i>=k-1` 写成 `i>=k`。
 
 </details>
 
-<details class="qa qa-handcoding">
+<details class="qa qa-handcoding" id="q18">
 <summary><span class="lv lv-l1">L1</span> <span class="freq">🔥×7</span> <b>Q18</b> · LC155 最小栈</summary>
 
-**考察点**：辅助栈与主栈**同步** push/pop（不能只在更小时才压辅助栈）；`getMin` O(1)。
+**考察点**：辅助栈与主栈**同步** push/pop（若采用稀疏辅助栈，遇到相同最小值也要入栈或计数，出栈时按值同步）；`getMin` O(1)。
 
 **实现**：
 
@@ -571,7 +562,7 @@ class MinStack:
 
 </details>
 
-<details class="qa qa-handcoding">
+<details class="qa qa-handcoding" id="q19">
 <summary><span class="lv lv-l2">L2</span> <span class="freq">🔥×7</span> <b>Q19</b> · LC56 合并区间</summary>
 
 **考察点**：按起点排序 + 一次扫描；端点相接（`s<=ce`）也算合并。
@@ -593,11 +584,11 @@ def merge(intervals):
     return res
 ```
 
-**易错**：按 end 排序错；`s <= ce` 写成 `<` 漏端点相接；`max(ce, e)` 忘 `max`（新区间可能比旧短）。
+**易错**：闭区间在端点相接时也要合并。更新右端点时取两者中的较大值，否则完全包含在旧区间内的新区间反而会把结果缩短。
 
 </details>
 
-<details class="qa qa-handcoding">
+<details class="qa qa-handcoding" id="q20">
 <summary><span class="lv lv-l3">L3</span> <span class="freq">🔥×7</span> <b>Q20</b> · LC23 合并 K 个升序链表</summary>
 
 **考察点**：小顶堆 O(N log K)；堆元素加 `idx` tie-break 防比较 `node` 报错；分治也行。
@@ -634,10 +625,10 @@ def merge_k_lists(lists):
 
 </details>
 
-<details class="qa qa-handcoding">
+<details class="qa qa-handcoding" id="q21">
 <summary><span class="lv lv-l2">L2</span> <span class="freq">🔥×7</span> <b>Q21</b> · LC300 最长递增子序列</summary>
 
-**考察点**：tails 二分 O(n log n)；tails 不是答案序列但长度=LIS 长度；严格 vs 非严格选 `bisect_left/right`。
+**考察点**：按长度维护递增子序列能达到的最小末尾值。读到新数时用二分查找更新对应位置，最终表长就是最长递增子序列的长度。
 
 **实现**：
 
@@ -673,7 +664,7 @@ def length_of_lis_dp(nums):
 
 </details>
 
-<details class="qa qa-handcoding">
+<details class="qa qa-handcoding" id="q22">
 <summary><span class="lv lv-l2">L2</span> <span class="freq">🔥×6</span> <b>Q22</b> · LC994 腐烂的橘子</summary>
 
 **考察点**：多源 BFS（所有腐烂橘子同时入队）；初始层不计时间；`fresh>0` 返回 -1。
@@ -710,11 +701,11 @@ def oranges_rotting(grid):
     return minutes if fresh == 0 else -1
 ```
 
-**易错**：单源 BFS 漏远处腐烂源；`minutes` 多算一层；`fresh==0` 时未直接返回 0 进入 BFS 多算 0→1。
+**易错**：把所有初始腐烂的橘子同时入队，每扩散一层才过一分钟。若一开始没有新鲜橘子，答案是零；队列耗尽后仍有新鲜橘子则返回负一。
 
 </details>
 
-<details class="qa qa-handcoding">
+<details class="qa qa-handcoding" id="q23">
 <summary><span class="lv lv-l3">L3</span> <span class="freq">🔥×6</span> <b>Q23</b> · LC32 最长有效括号</summary>
 
 **考察点**：栈底放 `-1` 哨兵，`i - stack[-1]` 算长度；'(' 入栈、')' 弹栈后栈空则用 `i` 作新哨兵。
@@ -739,11 +730,11 @@ def longest_valid_parentheses(s):
     return ans
 ```
 
-**易错**：忘哨兵 `-1` 致首段长度算错；')' 弹栈后忘判空致后续算法挂；用计数器无法处理 `()(()` 这类嵌套+并列。
+**易错**：忘哨兵 `-1` 致首段长度算错；')' 弹栈后忘判空致后续算法挂；只做一次单向计数可能漏解；正反各扫一遍的双计数方案也能求解。
 
 </details>
 
-<details class="qa qa-handcoding">
+<details class="qa qa-handcoding" id="q24">
 <summary><span class="lv lv-l3">L3</span> <span class="freq">🔥×6</span> <b>Q24</b> · LC72 编辑距离</summary>
 
 **考察点**：二维 DP；三种操作（删 / 增 / 改）对应 `dp[i-1][j]`、`dp[i][j-1]`、`dp[i-1][j-1]`；边界 `dp[0][j]=j、dp[i][0]=i`。
@@ -773,7 +764,7 @@ def min_distance(word1, word2):
 
 </details>
 
-<details class="qa qa-handcoding">
+<details class="qa qa-handcoding" id="q25">
 <summary><span class="lv lv-l2">L2</span> <span class="freq">🔥×6</span> <b>Q25</b> · LC5 最长回文子串</summary>
 
 **考察点**：中心扩展 O(n²)；每个位置同时考虑奇中心（i,i）与偶中心（i,i+1）。
@@ -806,10 +797,10 @@ def longest_palindrome(s):
 
 </details>
 
-<details class="qa qa-handcoding">
+<details class="qa qa-handcoding" id="q26">
 <summary><span class="lv lv-l2">L2</span> <span class="freq">🔥×6</span> <b>Q26</b> · LC46 全排列</summary>
 
-**考察点**：回溯模板；`used[]` 数组标已用；进出递归时成对地"做选择/撤销选择"。
+**考察点**：每次选一个尚未使用的元素放到当前位置，然后递归填下一位。返回时要撤销选择，完整排列入结果集时要复制当前路径。
 
 **实现**：
 
@@ -843,10 +834,10 @@ def permute(nums):
 
 </details>
 
-<details class="qa qa-handcoding">
+<details class="qa qa-handcoding" id="q27">
 <summary><span class="lv lv-l2">L2</span> <span class="freq">🔥×6</span> <b>Q27</b> · LC19 删除链表倒数第 N 个节点</summary>
 
-**考察点**：快慢指针一次遍历；dummy 防删头节点；`fast` 先走 n 步后再与 `slow` 同步。
+**考察点**：在头节点前放一个哨兵，让快指针先走 n 步，再让两个指针同步前进。快指针到尾节点时，慢指针正好停在待删节点之前。
 
 **实现**：
 
@@ -871,7 +862,7 @@ def remove_nth_from_end(head, n):
 
 </details>
 
-<details class="qa qa-handcoding">
+<details class="qa qa-handcoding" id="q28">
 <summary><span class="lv lv-l2">L2</span> <span class="freq">🔥×5</span> <b>Q28</b> · LC22 括号生成</summary>
 
 **考察点**：回溯剪枝；`left<n` 才加 '('、`right<left` 才加 ')'；两 if 都要尝试（不是 elif）。
@@ -903,10 +894,10 @@ def generate_parenthesis(n):
 
 </details>
 
-<details class="qa qa-handcoding">
+<details class="qa qa-handcoding" id="q29">
 <summary><span class="lv lv-l2">L2</span> <span class="freq">🔥×5</span> <b>Q29</b> · LC1143 最长公共子序列</summary>
 
-**考察点**：二维 DP；子序列（可不连续）与子串（必连续）转移区别——子串错位时 `dp[i][j]=0`，子序列取 `max(dp[i-1][j], dp[i][j-1])`。
+**考察点**：二维 DP；子序列（可不连续）与子串（必连续）转移区别：子串错位时 `dp[i][j]=0`，子序列取 `max(dp[i-1][j], dp[i][j-1])`。
 
 **实现**：
 
@@ -931,7 +922,7 @@ def longest_common_subsequence(text1, text2):
 
 </details>
 
-<details class="qa qa-handcoding">
+<details class="qa qa-handcoding" id="q30">
 <summary><span class="lv lv-l1">L1</span> <span class="freq">🔥×4</span> <b>Q30</b> · LC169 多数元素</summary>
 
 **考察点**：Boyer-Moore 投票；多数元素（出现 > n/2）必能胜出；O(n)/O(1)。
@@ -954,18 +945,16 @@ def majority_element(nums):
     return cand
 ```
 
-**易错**：把多数元素当"出现最多"（不一定 >n/2）；`count=0` 时不重置 `cand` 致结果错；LC229（>n/3）需要两个候选。
+**易错**：把多数元素当出现最多（不一定 >n/2）；`count=0` 时不重置 `cand` 致结果错；LC229（>n/3）需要两个候选。
 
 </details>
 
 ---
 
-## §2 ML 系统设计（5 题）
-
-> ML 平台 / 训练基建 / 推理服务的架构复习题。旧版列出的综述和框架文档只能核技术内容，不能证明面经频次；本节历史次数未全面复核。Q31 另附本轮读到的相近场景实录。
+## ML 系统设计
 
 <details class="qa" id="q31">
-<summary><span class="lv lv-l3">L3</span> <span class="freq" title="旧版记录5次，面经依据未核">历史频次·待核</span> <b>Q31</b> · 设计一个 VLA 训练 pipeline（数据 → 训练 → 部署）</summary>
+<summary><span class="lv lv-l3">L3</span> <span class="freq" title="旧版记录5次，面经依据未核">历史频次·待核</span> <b>Q31</b> · 怎样设计一套覆盖数据采集、训练和部署的 VLA 流程？</summary>
 
 **答**：先确认本体、任务分布、数据规模、硬件与验收条件。数据层保留轨迹、标定、时间戳、动作单位和版本，按场景/任务隔离训练与评测；训练层先建立可复现基线，再据实测显存与吞吐选择微调、分布式和恢复方案；部署层校验接口与时延，管理模型/数据/配置版本，分阶段上线并保留遥测、失败回流和回滚。
 
@@ -973,191 +962,91 @@ def majority_element(nums):
 
 **题源补证**：[2026-09-24 原始面经](https://www.1point3acres.com/bbs/thread-1190520-1-1.html)：作者自述前一周参加西雅图匿名具身初创 MLE 面试，要求设计数据、训练与部署流程并考虑 50 家工厂。是相近的系统场景，原问未指定 VLA；仅一份经历，不证明本题旧版“5次”记录，也不支持把本文各实现细节称为原问。
 
-**核验**：[OpenVLA 原论文](https://arxiv.org/html/2406.09246)、[TorchData StatefulDataLoader](https://github.com/meta-pytorch/data/blob/main/torchdata/stateful_dataloader/README.md)。技术资料核答案，不证明面试频次。
+**参考资料**：[OpenVLA 原论文](https://arxiv.org/html/2406.09246)、[TorchData StatefulDataLoader](https://github.com/meta-pytorch/data/blob/main/torchdata/stateful_dataloader/README.md)。技术资料核答案，不证明面试频次。
 
 </details>
 
-<details class="qa">
-<summary><span class="lv lv-l3">L3</span> <span class="freq">🔥×4</span> <b>Q32</b> · 设计 VLA 推理服务（多机器人并发调用一个 endpoint）</summary>
+<details class="qa" id="q32">
+<summary><span class="lv lv-l3">L3</span> <span class="freq">🔥×4</span> <b>Q32</b> · 多台机器人共用一个 VLA 推理服务，怎样安排请求和返回动作？</summary>
 
-**答**：
+**答**：让机器人随请求上传机型、观测时间和动作接口版本。服务先按模型和输入规格分组，再在动作期限内合批。自回归模型可复用相同前缀的缓存，动作头是否支持合批要单独验证。机器人收到完整动作块后检查时间戳，交给本地控制器执行。监控从采样到首个可执行动作的延迟、超时率和各机型的吞吐量。
 
-**Batching**：动态 batch（continuous batching, vLLM 风格）；prefill 与 decode 分别 batch。
-
-**KV cache**：PagedAttention 思想避免内存碎片；多请求共享 system prompt 复用 prefix cache。
-
-**频率解耦**：控制环 50-1000 Hz，VLA 推理 5-25 Hz → action chunking（一次预测 H 步动作，底层控制器以高频插值）。
-
-**多模型路由**：按任务类型 / embodiment 分流到不同 backbone；统一 API。
-
-**SLO**：p50 / p99 延迟、QPS、actions/sec；监控 OOM、cache hit rate。
-
-**易错**：用同步 batch 等慢请求致控制环抖；KV cache 跨请求不共享浪费显存；忽略 streaming（首 token 即可触发下游）。
+**易错**：只有模型和前缀等缓存条件相同的请求才可能复用已有计算。首个词元返回时，动作可能还没生成完整。应单独测量首个可执行动作的延迟。
 
 </details>
 
-<details class="qa">
-<summary><span class="lv lv-l2">L2</span> <span class="freq">🔥×3</span> <b>Q33</b> · 设计 RLHF / preference 数据采集系统</summary>
+<details class="qa" id="q33">
+<summary><span class="lv lv-l2">L2</span> <span class="freq">🔥×3</span> <b>Q33</b> · 怎样采集和管理用于 RLHF 的人类偏好数据？</summary>
 
-**答**：
+**答**：把同一输入下的两个回答随机交换左右位置，让标注员选择更好的回答，也允许平局或无法判断。记录输入、两个回答的版本、选项和匿名标注员编号。用重叠样本估计一致性，分歧集中时检查评分规则。按输入划分训练和留出集，比较新旧奖励模型后再上线。采集前清除个人信息，并限制原始记录的访问权限。
 
-**采集 UI**：pairwise comparison 界面，展示同 prompt 下两条 response 选偏好；可选"难以判断"档。
-
-**Schema**：`(prompt_id, response_a, response_b, choice, annotator_id, ts, confidence)`；prompt / response 单独去重表。
-
-**一致性**：多标注员（≥3）对同一对判断算 Fleiss' κ 或 Krippendorff's α（Cohen's κ 仅适合 2 人对比）；κ<0.4 舍弃或重标；定期注入 gold sample 校准。
-
-**RM 训练**：解耦数据与训练；周期 dump → 训新 RM → A/B 上线 → 版本控制。
-
-**隐私**：脱敏 PII；annotator 看不到 user_id；prompt 含敏感词过滤。
-
-**易错**：不校验 annotator bias；RM 用全部数据无 hold-out 致过拟合；忘存 confidence 字段。
+**易错**：标注员持续偏向左侧时，一致性指标也可能很好看。应随机交换候选位置，并用独立留出集评估奖励模型。
 
 </details>
 
-<details class="qa">
-<summary><span class="lv lv-l3">L3</span> <span class="freq">🔥×3</span> <b>Q34</b> · 设计 multi-robot fleet 数据采集系统</summary>
+<details class="qa" id="q34">
+<summary><span class="lv lv-l3">L3</span> <span class="freq">🔥×3</span> <b>Q34</b> · 多种机器人一起采集示教时，怎样设计数据系统？</summary>
 
-**答**：
+**答**：先统一轨迹格式，同时保留机型、原始动作和控制频率。每个动作要注明单位、坐标系和绝对量或增量。相机与本体状态尽量共用采样时钟，保留采样时间、接收时间与标定版本。原始文件按轨迹归档，训练副本按时间对齐、切片，断传后依轨迹编号续传。涉及人员图像时，先按采集约定脱敏。
 
-**异构汇总**：按 RLDS / OpenX-Embodiment 统一 schema；保 `embodiment_id` 便于按机型筛。
-
-**Action 标准化**：delta vs absolute 各自归一化；末端用 SE(3)；joint space 按 dof 切分。
-
-**时间同步**：硬件 PTP / hardware trigger 优于软件时间戳；每帧打 `(robot_ts, server_ts)` 双时间戳。
-
-**传感器对齐**：相机内外参标定文件入 metadata；点云时间戳对齐到 RGB。
-
-**隐私**：人脸 / 车牌 blur；GPS 改为室内相对坐标。
-
-**存储**：原始冷存 S3 / OSS；训练用切片走 WebDataset / Parquet。
-
-**易错**：不同控制频率混致 action chunk 长度不一；忘 calibration 跨 robot 不可用；时间戳跨节点偏差需 NTP / PTP。
+**易错**：相同的动作步数在不同控制频率下覆盖的时间不同。合并轨迹前，应对齐时间基准，记录各机器人的标定与控制周期。
 
 </details>
 
-<details class="qa">
-<summary><span class="lv lv-l2">L2</span> <span class="freq">🔥×3</span> <b>Q35</b> · 设计 LLM offline batch inference for trajectory labeling</summary>
+<details class="qa" id="q35">
+<summary><span class="lv lv-l2">L2</span> <span class="freq">🔥×3</span> <b>Q35</b> · 怎样用大语言模型离线批量标注机器人轨迹？</summary>
 
-**答**：
+**答**：给每段轨迹分配稳定的编号，记录模型、提示词和标注规则版本。按输入长度分批，同一模型和相同前缀可复用缓存。结果按编号逐批写入，重跑时跳过已完成样本。若显存不足，缩小批次后重试。按任务和罕见标签分层抽检，分别统计输入与输出量，再按实际模型的词表和计价方式估算成本。
 
-**框架**：vLLM / SGLang 做批量推理；DeepSpeed-MII 备选。
-
-**Prefix cache**：同一 system prompt 跨样本共享 KV cache（模板固定、user input 变）→ 吞吐 2-5×。
-
-**Sharding**：数据按 GPU 数切片；调 `vllm.LLM.generate(prompts, sampling_params)` 批跑。
-
-**失败 / 重试**：每 100 样本写 checkpoint；挂了从 checkpoint 恢复；OOM 时降 batch 重试。
-
-**质量监控**：抽样 N=100 人工检查；与小模型答案对比检测 outlier。
-
-**Cost**：input + output tokens × 单价；用 `tiktoken` 预估。
-
-**易错**：没用 prefix cache 浪费算力；OOM 后没自动降 batch；output 没 streaming 写盘致跑完才存。
+**易错**：输入缺少公共前缀时，缓存收益有限。长任务应分批保存结果，显存不足时缩小批次，按样本编号恢复进度。
 
 </details>
 
 ---
 
-## §3 机器人系统设计（5 题）
+## 机器人系统设计
 
-> 机器人整栈架构题，覆盖 perception / planning / control / 多传感器 / SLAM。来源：知乎 ROS 具身入门 / 自动驾驶规控面经 / 深蓝学院 ROS 课程。
+<details class="qa" id="q36">
+<summary><span class="lv lv-l3">L3</span> <span class="freq">🔥×4</span> <b>Q36</b> · 怎样设计机器人的感知、规划和控制系统？</summary>
 
-<details class="qa">
-<summary><span class="lv lv-l3">L3</span> <span class="freq">🔥×4</span> <b>Q36</b> · 设计 perception-planning-control 完整栈</summary>
+**答**：先确定机器人要完成的任务、传感器和执行器。感知模块识别障碍和目标，状态估计融合传感器推算位姿。规划器据此生成满足碰撞和运动约束的轨迹，底层控制器跟踪轨迹。各环节按自身时延和带宽运行。执行中监测障碍、状态过期与通信中断，必要时停机或重规划。先用录制数据和仿真回归，再在受控条件下接入真机。
 
-**答**：
-
-**模块（频率）**：
-- Perception：LiDAR / camera fusion（10-30 Hz）。
-- State Estimation：IMU + 编码器 + VO（100-200 Hz）。
-- Planning：global A* / RRT（1-5 Hz）+ local DWA / MPC（10-50 Hz）。
-- Control：PID / MPC / impedance（100-1000 Hz）。
-
-**通信**：ROS 2 + DDS；topic / service / action 按场景选。
-
-**安全层**：emergency stop（硬+软双重）；collision check 在 planning 前；watchdog 心跳。
-
-**Sim-to-Real**：模块单测；Isaac Lab / MuJoCo regression；真机灰度。
-
-**易错**：所有模块同频运行浪费算力；忘 safety layer 出事故；perception 直送 control 缺 state estimation 中间层。
+**易错**：观测过期时，规划器可能沿用已经失效的轨迹。应根据传感器和执行器的频率设定时限，并验证超时后的停车或重规划行为。
 
 </details>
 
-<details class="qa">
-<summary><span class="lv lv-l3">L3</span> <span class="freq">🔥×3</span> <b>Q37</b> · 设计 multi-sensor fusion 系统（camera + LiDAR + IMU）</summary>
+<details class="qa" id="q37">
+<summary><span class="lv lv-l3">L3</span> <span class="freq">🔥×3</span> <b>Q37</b> · 怎样融合相机、激光雷达和 IMU 的观测？</summary>
 
-**答**：
+**答**：先统一时钟，保留传感器采样时间。硬件触发用于对齐曝光或采样时刻。标定相机内参、三种传感器间的外参，以及剩余时间偏差。用 IMU 做高频状态预测，再用视觉和点云约束修正位姿、速度与偏置。可选滤波或滑窗因子图，按计算预算和实测误差取舍。用残差和数据到达率发现异常，某一路失效时切换到仍可观测的组合。
 
-**时间同步**：hardware trigger（PTP / GPS PPS）μs 级，远优于软件时间戳（ms 级）；车端常用 GMSL 相机硬触发。
-
-**标定**：内参（焦距、畸变）+ 外参（相机-LiDAR-IMU SE(3) 变换）；用 Kalibr / lidar_align 工具链。
-
-**融合算法**：
-- EKF / UKF：状态 = pose + vel + IMU bias；VIO 主流，适实时。
-- Factor graph（GTSAM / Ceres）：批量优化，精度高但延迟大。
-
-**故障处理**：sensor health monitor 检测 dropout / outlier；降级模式（如 LiDAR 失效退回纯视觉 VIO）。
-
-**Covariance**：由传感器规格表 + Allan variance 标定，不要随手填。
-
-**易错**：用软同步致 BA 漂移；忘 IMU 预积分；故障检测漏致错误数据污染 fusion。
+**易错**：时间戳偏移可能被误认为运动。滤波器可以逐条处理惯性测量；滑窗优化可把两帧间的测量预积分为一个约束。
 
 </details>
 
-<details class="qa">
-<summary><span class="lv lv-l3">L3</span> <span class="freq">🔥×3</span> <b>Q38</b> · 设计 VLN agent 系统（自然语言指令 → 导航）</summary>
+<details class="qa" id="q38">
+<summary><span class="lv lv-l3">L3</span> <span class="freq">🔥×3</span> <b>Q38</b> · 怎样设计一个能按自然语言指令导航的机器人？</summary>
 
-**答**：
+**答**：例如指令要求先到沙发再进厨房，就按顺序保存两个子目标。利用相机和地图寻找目标，把图像中的候选点借助深度与相机外参转换到导航坐标系。规划器只采用可通行的航点，局部控制器负责避障。每完成一段就检查位置和目标是否相符。目标丢失时重新观察，路径受阻时重规划，连续失败时请求协助。
 
-**语义地图**：边走边用 CLIP / Grounding DINO 标 voxel grid 或 BEV map，把"红色椅子"对应到地图坐标。
-
-**指令解析**：LLM 拆 subgoal（"先到沙发再到厨房"→ list of waypoint queries）；CoT 提取空间关系。
-
-**Waypoint policy**：每步预测 next waypoint 像素坐标，反投影到 3D；NaVid / NaVILA / VLN-R1 类 VLM 推理。
-
-**Low-level**：waypoint → A* / RRT → 局部 DWA → motor cmd。
-
-**Failure recovery**：卡死检测（pose 不变 > T s）；重规划或回到上一 waypoint；ask-for-help。
-
-**Closed-loop**：每 1-2 s 重新评估当前 vs goal，不开环跑完。
-
-**易错**：open-loop 跑完才发现卡死；hallucination 无置信度过滤；LLM 调用频率过高致延迟爆掉。
+**易错**：每段执行后要检查机器人是否真的前进了。模型反复调用既可能延误避障，也可能一直围着同一个错误目标行动。
 
 </details>
 
-<details class="qa">
-<summary><span class="lv lv-l3">L3</span> <span class="freq">🔥×3</span> <b>Q39</b> · 设计 SLAM 状态估计模块</summary>
+<details class="qa" id="q39">
+<summary><span class="lv lv-l3">L3</span> <span class="freq">🔥×3</span> <b>Q39</b> · 怎样设计 SLAM 状态估计模块？</summary>
 
-**答**：
+**答**：前端在相邻图像中匹配特征，剔除错误对应并估计相对位姿。后端联合优化关键帧位姿和地图点，用滑窗控制计算量。有 IMU 时，可把相邻关键帧间的惯性测量预积分成约束。回到熟悉位置时，先检索历史关键帧，再做几何验证，确认后才加入回环约束。跟踪丢失时报告状态，尝试重定位。
 
-**Frontend**：特征提取（ORB / SuperPoint）+ 匹配（FLANN / SuperGlue）+ 相对位姿求解（PnP / 5-point + RANSAC）。
-
-**Backend**：因子图 / 位姿图优化（GTSAM / g2o / Ceres）；BA 联合优化相机 pose + 地图点；滑窗 BA 控制规模。
-
-**IMU**：预积分把测量打包成相对位姿增量，作为因子加入因子图（VIO 主流）。
-
-**Loop closure**：DBoW / NetVLAD 词袋检测候选；几何校验（PnP RANSAC）+ pose graph 优化纠正累积漂移。
-
-**鲁棒性**：动态物体过滤（语义 / 运动一致性）；初始化判稳；故障时切 odometry-only 模式。
-
-**易错**：frontend / backend 划分不清；忘 loop closure 致长轨迹漂移；IMU 没预积分（重积分巨慢）；动态物体不过滤致 ego-motion 错乱。
+**易错**：回环候选需要几何验证。误把相似走廊当作同一位置，会扭曲整条轨迹。采用惯性因子图时，还要处理偏置和预积分的不确定性。
 
 </details>
 
-<details class="qa">
-<summary><span class="lv lv-l2">L2</span> <span class="freq">🔥×3</span> <b>Q40</b> · 设计 ROS 2 节点架构（双臂操作 demo）</summary>
+<details class="qa" id="q40">
+<summary><span class="lv lv-l2">L2</span> <span class="freq">🔥×3</span> <b>Q40</b> · 双臂操作系统怎样拆分 ROS 2 节点？</summary>
 
-**答**：
+**答**：把相机驱动、物体位姿估计、双臂规划、关节与夹爪控制分成节点，由状态机协调抓取和交接。连续状态走话题，短查询用服务，需反馈或取消的轨迹执行用动作接口。根据是否允许丢帧、时延上限和发布端兼容性设置 QoS。启动文件分别管理硬件、感知和任务配置，便于在仿真与真机间切换。
 
-**节点拆分**：Perception（相机驱动 + 6D pose） / Planning（MoveIt 2 双臂） / Arm_controller × 2 + Gripper_controller / Coordinator（状态机或 behavior tree 编排）。
-
-**通信**：topic（高频 telemetry）；service（同步如 `compute_ik`）；action（长时任务 `move_to_pose`，含 feedback / cancel）。
-
-**QoS**：sensor 用 `BEST_EFFORT + KEEP_LAST(10)`；控制指令用 `RELIABLE + KEEP_LAST(1)`。
-
-**Launch**：分层（hardware / perception / planning / app），便于真机 / 仿真切换。
-
-**易错**：所有功能塞一个节点；长时任务用 service 阻塞主循环（应 action）；QoS 默认全 reliable 致传感器 topic 卡顿。
+**易错**：可靠传输可能因重传增加延迟。相机流应按丢帧容忍度和时效选择服务质量设置，并检查发布端与订阅端是否兼容。
 
 </details>
