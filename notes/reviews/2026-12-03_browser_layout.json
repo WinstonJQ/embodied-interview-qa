@@ -1,0 +1,120 @@
+{
+  "content_commit": "a3dcdb39c6ac16cdb2c15b8aae57dcb6abfadbd6",
+  "desktop": {
+    "verdict": "PASS",
+    "browser": "Chrome cloud browser",
+    "viewport_width": 1363,
+    "document_scroll_width": 1348,
+    "all_questions_expanded": 485,
+    "mathjax_errors": [],
+    "pages": [
+      {
+        "path": "docs/interviews/01_basics.html",
+        "questions": 58,
+        "expanded": 58,
+        "source_sha256": "55bd3d0488bcc8e83ad905fc9717e09c3746c1475bf16f74e7c834c18fa7c36b",
+        "math_containers": 206,
+        "tables": 5,
+        "code_blocks_all_languages": 10
+      },
+      {
+        "path": "docs/interviews/02_rl_algo.html",
+        "questions": 53,
+        "expanded": 53,
+        "source_sha256": "cc204b2d48b98e2556dc12a5f1c0a5af96131a2080e12fb4b7210b2f5abf5e42",
+        "math_containers": 141,
+        "tables": 2,
+        "code_blocks_all_languages": 10
+      },
+      {
+        "path": "docs/interviews/03_vla_il.html",
+        "questions": 80,
+        "expanded": 80,
+        "source_sha256": "3fc9845067e8ecca4a9492700b963d8c302b02643a0f60d8ebe0fb505fb9a4a8",
+        "math_containers": 67,
+        "tables": 5,
+        "code_blocks_all_languages": 9
+      },
+      {
+        "path": "docs/interviews/04_world_sim.html",
+        "questions": 35,
+        "expanded": 35,
+        "source_sha256": "24b13208c9c6e548a0a1d84acc8bb17cf805061eaa62d8a29253470923997ba3",
+        "math_containers": 15,
+        "tables": 6,
+        "code_blocks_all_languages": 0
+      },
+      {
+        "path": "docs/interviews/05_engineering.html",
+        "questions": 65,
+        "expanded": 65,
+        "source_sha256": "eccdfa8b6906e4d4a634457b912a73fe101c07c5e29e3343290d5a996eb5284a",
+        "math_containers": 8,
+        "tables": 3,
+        "code_blocks_all_languages": 8
+      },
+      {
+        "path": "docs/interviews/06_legged_control.html",
+        "questions": 58,
+        "expanded": 58,
+        "source_sha256": "77c078970a7a26dd64655053d48511f4f8b7484425cb3e2b13253ddac776d995",
+        "math_containers": 51,
+        "tables": 10,
+        "code_blocks_all_languages": 10
+      },
+      {
+        "path": "docs/interviews/07_perception_nav.html",
+        "questions": 70,
+        "expanded": 70,
+        "source_sha256": "8d1c82f938072d0cbc6e786787f4d26f1cfe6cb0065f156dd2dd0257d14e8648",
+        "math_containers": 24,
+        "tables": 4,
+        "code_blocks_all_languages": 8
+      },
+      {
+        "path": "docs/interviews/08_coding_systemdesign.html",
+        "questions": 40,
+        "expanded": 40,
+        "source_sha256": "4184a79be751642b71ed333fb7cf5669d9b0b698bb0f58166cf618a6ed172c82",
+        "math_containers": 0,
+        "tables": 0,
+        "code_blocks_all_languages": 30
+      },
+      {
+        "path": "docs/interviews/09_benchmarks.html",
+        "questions": 18,
+        "expanded": 18,
+        "source_sha256": "cc155626ea82772a4c6078c938d8a071bc8f7c9159a5d924ba1ed5302a9555da",
+        "math_containers": 0,
+        "tables": 0,
+        "code_blocks_all_languages": 0
+      },
+      {
+        "path": "docs/interviews/appendix_agents.html",
+        "questions": 8,
+        "expanded": 8,
+        "source_sha256": "0cfcd3d486d107afb1cc2c2de7f6e175251723efe1b29c240f00e4a047b55520",
+        "math_containers": 0,
+        "tables": 0,
+        "code_blocks_all_languages": 0
+      }
+    ]
+  },
+  "mobile": {
+    "verdict": "NOT_EXECUTED",
+    "static_checks": [
+      "responsive grid",
+      "collapsed mobile TOC",
+      "table overflow",
+      "code overflow",
+      "inline and display math overflow"
+    ],
+    "limitation": "The browser has no viewport-resize API. A local data-URL preview was rejected by the browser URL policy. No mobile rendering pass is claimed."
+  },
+  "published_file_verification": {
+    "files": 37,
+    "mismatches": 0,
+    "method": "Git blob SHA-1 comparison against the published tree"
+  },
+  "overall_layout_verdict": "DESKTOP_PASS_MOBILE_UNVERIFIED"
+}
